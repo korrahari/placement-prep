@@ -5822,68 +5822,52 @@ const codingQuestions = [
 },
 
 {
-  id: 1485, title: "KMP Pattern Matching", difficulty: "Hard", topic: "String", companies: ["Amazon"], description: "Efficient string search.", example: "text,pattern", constraints: "1 <= n <= 10^5"
+id: 1485, title: "KMP Pattern Matching", difficulty: "Hard", topic: "String", companies: ["Amazon"], description: "Efficient string search.", example: "text,pattern", constraints: "1 <= n <= 10^5"
 },
 
-{
-  id: 1486, title: "Z Algorithm Search", difficulty: "Hard", topic: "String", companies: ["Meta"], description: "Pattern searching.", example: "text,pattern", constraints: "1 <= n <= 10^5"
+{id: 1486, title: "Z Algorithm Search", difficulty: "Hard", topic: "String", companies: ["Meta"], description: "Pattern searching.", example: "text,pattern", constraints: "1 <= n <= 10^5"
 },
 
-{
-  id: 1487, title: "Manacher Algorithm", difficulty: "Hard", topic: "String", companies: ["Google"], description: "Longest palindrome.", example: "s", constraints: "1 <= n <= 10^5"
+{id: 1487, title: "Manacher Algorithm", difficulty: "Hard", topic: "String", companies: ["Google"], description: "Longest palindrome.", example: "s", constraints: "1 <= n <= 10^5"
 },
 
-{
-  id: 1488, title: "Rolling Hash Queries", difficulty: "Hard", topic: "String", companies: ["Amazon"], description: "Substring hash checks.", example: "s,queries", constraints: "1 <= n <= 10^5"
+{id: 1488, title: "Rolling Hash Queries", difficulty: "Hard", topic: "String", companies: ["Amazon"], description: "Substring hash checks.", example: "s,queries", constraints: "1 <= n <= 10^5"
 },
 
-{
-  id: 1489, title: "Suffix Automaton", difficulty: "Hard", topic: "String", companies: ["Meta"], description: "String automaton.", example: "s", constraints: "1 <= n <= 10^5"
+{id: 1489, title: "Suffix Automaton", difficulty: "Hard", topic: "String", companies: ["Meta"], description: "String automaton.", example: "s", constraints: "1 <= n <= 10^5"
 },
 
-{
-  id: 1490, title: "Aho Corasick Matching", difficulty: "Hard", topic: "String", companies: ["Google"], description: "Multi-pattern matching.", example: "patterns,text", constraints: "1 <= n <= 10^5"
+{id: 1490, title: "Aho Corasick Matching", difficulty: "Hard", topic: "String", companies: ["Google"], description: "Multi-pattern matching.", example: "patterns,text", constraints: "1 <= n <= 10^5"
 },
 
-{
-  id: 1491, title: "Maximum Subarray XOR", difficulty: "Hard", topic: "Trie", companies: ["Amazon"], description: "Maximum XOR subarray.", example: "nums", constraints: "1 <= n <= 10^5"
+{id: 1491, title: "Maximum Subarray XOR", difficulty: "Hard", topic: "Trie", companies: ["Amazon"], description: "Maximum XOR subarray.", example: "nums", constraints: "1 <= n <= 10^5"
 },
 
-{
-  id: 1492, title: "Count XOR Pairs", difficulty: "Hard", topic: "Trie", companies: ["Meta"], description: "Count XOR pairs.", example: "nums,low,high", constraints: "1 <= n <= 2*10^4"
+{id: 1492, title: "Count XOR Pairs", difficulty: "Hard", topic: "Trie", companies: ["Meta"], description: "Count XOR pairs.", example: "nums,low,high", constraints: "1 <= n <= 2*10^4"
 },
 
-{
-  id: 1493, title: "Replace Words Trie", difficulty: "Medium", topic: "Trie", companies: ["Google"], description: "Dictionary root replacement.", example: "dictionary,sentence", constraints: "1 <= n <= 1000"
+{id: 1493, title: "Replace Words Trie", difficulty: "Medium", topic: "Trie", companies: ["Google"], description: "Dictionary root replacement.", example: "dictionary,sentence", constraints: "1 <= n <= 1000"
 },
 
-{
-  id: 1494, title: "Search Suggestions System", difficulty: "Medium", topic: "Trie", companies: ["Amazon"], description: "Autocomplete search.", example: "products", constraints: "1 <= n <= 1000"
+{id: 1494, title: "Search Suggestions System", difficulty: "Medium", topic: "Trie", companies: ["Amazon"], description: "Autocomplete search.", example: "products", constraints: "1 <= n <= 1000"
 },
 
-{
-  id: 1495, title: "Word Filter", difficulty: "Hard", topic: "Trie", companies: ["Meta"], description: "Prefix suffix queries.", example: "words", constraints: "1 <= words <= 15000"
+{id: 1495, title: "Word Filter", difficulty: "Hard", topic: "Trie", companies: ["Meta"], description: "Prefix suffix queries.", example: "words", constraints: "1 <= words <= 15000"
 },
 
-{
-  id: 1496, title: "Design Search Autocomplete", difficulty: "Hard", topic: "Trie", companies: ["Google"], description: "Autocomplete engine.", example: "input()", constraints: "1 <= ops <= 5000"
+{id: 1496, title: "Design Search Autocomplete", difficulty: "Hard", topic: "Trie", companies: ["Google"], description: "Autocomplete engine.", example: "input()", constraints: "1 <= ops <= 5000"
 },
 
-{
-  id: 1497, title: "Prefix Tree Deletion", difficulty: "Medium", topic: "Trie", companies: ["Amazon"], description: "Delete trie words.", example: "delete(word)", constraints: "1 <= words <= 10^4"
+{id: 1497, title: "Prefix Tree Deletion", difficulty: "Medium", topic: "Trie", companies: ["Amazon"], description: "Delete trie words.", example: "delete(word)", constraints: "1 <= words <= 10^4"
 },
 
-{
-  id: 1498, title: "Longest Word Dictionary", difficulty: "Medium", topic: "Trie", companies: ["Meta"], description: "Longest valid word.", example: "words", constraints: "1 <= words <= 1000"
+{id: 1498, title: "Longest Word Dictionary", difficulty: "Medium", topic: "Trie", companies: ["Meta"], description: "Longest valid word.", example: "words", constraints: "1 <= words <= 1000"
 },
 
-{
-  id: 1499, title: "Word Break Trie", difficulty: "Medium", topic: "Trie", companies: ["Google"], description: "Trie based word break.", example: "s,dict", constraints: "1 <= n <= 300"
+{id: 1499, title: "Word Break Trie", difficulty: "Medium", topic: "Trie", companies: ["Google"], description: "Trie based word break.", example: "s,dict", constraints: "1 <= n <= 300"
 },
 
-{
-  id: 1500, title: "Advanced Trie Operations", difficulty: "Hard", topic: "Trie", companies: ["Amazon"], description: "Insert search delete prefix.", example: "operations", constraints: "1 <= ops <= 10^5"
-},
+{id: 1500, title: "Advanced Trie Operations", difficulty: "Hard", topic: "Trie", companies: ["Amazon"], description: "Insert search delete prefix.", example: "operations", constraints: "1 <= ops <= 10^5"},
 ];
 console.log(codingQuestions.length);
 export default codingQuestions;

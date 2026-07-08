@@ -4,7 +4,7 @@ const groq = new Groq({
   apiKey: process.env.GROQ_API_KEY,
 });
 
-exports.optimize = async (req, res) => {
+exports.optimizeLinkedIn = async (req, res) => {
   try {
     const { headline, about, skills, experience } = req.body;
 
