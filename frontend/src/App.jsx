@@ -57,6 +57,7 @@ export default function App() {
           <Route path="/github" element={<GitHubAnalyzer />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/history" element={<SubmissionHistory />} />
+          <Route path="*" element={<Dashboard />} />
         </Route>
       </Routes>
     </BrowserRouter>

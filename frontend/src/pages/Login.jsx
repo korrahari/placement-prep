@@ -9,6 +9,12 @@ export default function Login() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+  React.useEffect(() => {
+    if (localStorage.getItem("token")) {
+      window.location.href = "/dashboard";
+    }
+  }, []);
+
   const handleLogin = async (emailToUse = email, passwordToUse = password) => {
     setError("");
     setLoading(true);
