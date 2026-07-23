@@ -21,7 +21,6 @@ export default function Sidebar() {
     { path: "/contest", label: "Weekly Contest", icon: "🏆" },
     { path: "/contest-history", label: "Contest History", icon: "📜" },
     { path: "/leaderboard", label: "Leaderboard", icon: "🥇" },
-    { path: "/jobs", label: "Jobs Recommendations", icon: "💼" },
     { path: "/github", label: "GitHub Analyzer", icon: "🐙" },
     { path: "/linkedin", label: "LinkedIn Optimizer", icon: "💼" },
     { path: "/profile", label: "Profile", icon: "👤" },

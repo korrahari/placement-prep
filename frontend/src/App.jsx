@@ -22,8 +22,6 @@ import Leaderboard from "./pages/Leaderboard";
 import Contest from "./pages/Contest";
 import ContestHistory from "./pages/ContestHistory";
 
-import Jobs from "./pages/Jobs";
-
 import Profile from "./pages/Profile";
 import SubmissionHistory from "./pages/SubmissionHistory";
 import GitHubAnalyzer from "./pages/GitHubAnalyzer";
@@ -47,7 +45,6 @@ export default function App() {
           <Route path="/coding" element={<CodingPractice />} />
           <Route path="/coding/:id" element={<ProblemDetail />} />
           <Route path="/quiz" element={<Quiz />} />
-          <Route path="/jobs" element={<Jobs />} />
           <Route path="/leaderboard" element={<Leaderboard />} />
           <Route path="/contest" element={<Contest />} />
           <Route path="/contest-history" element={<ContestHistory />} />
