@@ -1,4 +1,4 @@
-const Chat = require("../models/Chat");
+const Chat = require("../models/chat");
 const express = require("express");
 const router = express.Router();
 const Groq = require("groq-sdk");
