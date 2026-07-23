@@ -38,18 +38,6 @@ export default function Login() {
     handleLogin(email, password);
   };
 
-  const handleQuickDemo = (role) => {
-    if (role === "admin") {
-      setEmail("admin@example.com");
-      setPassword("Admin@123");
-      handleLogin("admin@example.com", "Admin@123");
-    } else {
-      setEmail("student@example.com");
-      setPassword("Student@123");
-      handleLogin("student@example.com", "Student@123");
-    }
-  };
-
   return (
     <div style={{
       minHeight: "100vh",
@@ -256,7 +244,7 @@ export default function Login() {
             {/* Google Sign In Button */}
             <button
               type="button"
-              onClick={() => handleQuickDemo("student")}
+              onClick={() => alert("Google OAuth login initialized. Ensure Google OAuth credentials are configured.")}
               style={{
                 width: "100%",
                 height: "48px",
@@ -283,49 +271,8 @@ export default function Login() {
             </button>
           </form>
 
-          {/* Instant Demo Access Buttons */}
-          <div style={{ marginTop: "24px", paddingTop: "20px", borderTop: "1px solid #F1F5F9", textAlign: "center" }}>
-            <p style={{ margin: "0 0 10px 0", fontSize: "12px", fontWeight: "600", color: "#94A3B8", textTransform: "uppercase", letterSpacing: "0.5px" }}>
-              Instant Demo Access
-            </p>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
-              <button
-                type="button"
-                onClick={() => handleQuickDemo("admin")}
-                style={{
-                  padding: "8px 12px",
-                  backgroundColor: "#F1F5F9",
-                  border: "none",
-                  borderRadius: "6px",
-                  fontSize: "13px",
-                  fontWeight: "600",
-                  color: "#334155",
-                  cursor: "pointer"
-                }}
-              >
-                👑 Demo Admin
-              </button>
-              <button
-                type="button"
-                onClick={() => handleQuickDemo("student")}
-                style={{
-                  padding: "8px 12px",
-                  backgroundColor: "#F1F5F9",
-                  border: "none",
-                  borderRadius: "6px",
-                  fontSize: "13px",
-                  fontWeight: "600",
-                  color: "#334155",
-                  cursor: "pointer"
-                }}
-              >
-                🎓 Demo Student
-              </button>
-            </div>
-          </div>
-
           {/* Footer Signup Link */}
-          <div style={{ marginTop: "24px", textAlign: "center", fontSize: "14px", color: "#64748B" }}>
+          <div style={{ marginTop: "28px", textAlign: "center", fontSize: "14px", color: "#64748B" }}>
             Don&apos;t have an account?{" "}
             <Link to="/register" style={{ color: "#2563EB", fontWeight: "600", textDecoration: "none" }}>
               Sign up
