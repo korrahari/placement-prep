@@ -51,50 +51,130 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f7f9fc] flex flex-col justify-between p-6 text-slate-800 relative font-sans">
+    <div style={{
+      minHeight: "100vh",
+      backgroundColor: "#F4F5F7",
+      display: "flex",
+      flexDirection: "column",
+      justifyContent: "space-between",
+      padding: "24px",
+      fontFamily: "Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+      boxSizing: "border-box"
+    }}>
       
       {/* Top Left Brand / Logo */}
-      <div className="flex items-center gap-2.5 max-w-7xl mx-auto w-full pt-2">
-        <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white font-black shadow-md shadow-blue-500/20">
-          <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div style={{
+        display: "flex",
+        alignItems: "center",
+        gap: "10px",
+        maxWidth: "1200px",
+        width: "100%",
+        margin: "0 auto",
+        paddingTop: "8px"
+      }}>
+        {/* Blue Cube Logo Icon matching InsideBox style */}
+        <div style={{
+          width: "36px",
+          height: "36px",
+          backgroundColor: "#2563EB",
+          borderRadius: "10px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          color: "#FFFFFF"
+        }}>
+          <svg style={{ width: "20px", height: "20px", fill: "none", stroke: "currentColor" }} viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
           </svg>
         </div>
-        <span className="font-extrabold text-2xl tracking-tight text-slate-900">
-          Placement<span className="text-blue-600">Prep</span>
+        <span style={{
+          fontSize: "22px",
+          fontWeight: "800",
+          color: "#0F172A",
+          letterSpacing: "-0.5px"
+        }}>
+          PlacementPrep
         </span>
       </div>
 
-      {/* Main Centered Card Container */}
-      <div className="flex-1 flex items-center justify-center py-10 px-4">
-        <div className="w-full max-w-[460px] bg-white border border-slate-200/80 rounded-2xl shadow-xl shadow-slate-200/50 p-10 md:p-12 relative z-10">
+      {/* Main Centered Card */}
+      <div style={{
+        flex: 1,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: "40px 16px"
+      }}>
+        <div style={{
+          width: "100%",
+          maxWidth: "440px",
+          backgroundColor: "#FFFFFF",
+          border: "1px solid #E2E8F0",
+          borderRadius: "16px",
+          boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01)",
+          padding: "44px 40px",
+          boxSizing: "border-box"
+        }}>
           
-          {/* Header text */}
-          <div className="text-center mb-8">
-            <p className="text-slate-500 text-sm font-medium mb-1 tracking-wide">
+          {/* Header */}
+          <div style={{ marginBottom: "28px" }}>
+            <p style={{
+              margin: "0 0 6px 0",
+              fontSize: "14px",
+              fontWeight: "500",
+              color: "#64748B"
+            }}>
               Please enter your details
             </p>
-            <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
+            <h1 style={{
+              margin: 0,
+              fontSize: "32px",
+              fontWeight: "800",
+              color: "#0F172A",
+              letterSpacing: "-0.5px"
+            }}>
               Welcome back
             </h1>
           </div>
 
           {error && (
-            <div className="mb-6 p-3.5 bg-red-50 border border-red-200 rounded-xl text-red-700 text-sm flex items-center justify-between">
+            <div style={{
+              marginBottom: "20px",
+              padding: "12px 14px",
+              backgroundColor: "#FEF2F2",
+              border: "1px solid #FCA5A5",
+              borderRadius: "10px",
+              color: "#991B1B",
+              fontSize: "14px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between"
+            }}>
               <span>{error}</span>
-              <button onClick={() => setError("")} className="text-red-500 hover:text-red-800 font-bold ml-2">✕</button>
+              <button onClick={() => setError("")} style={{ background: "none", border: "none", color: "#991B1B", fontWeight: "bold", cursor: "pointer" }}>✕</button>
             </div>
           )}
 
           {/* Form */}
-          <form onSubmit={submit} className="space-y-5">
+          <form onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
             <div>
               <input
                 type="email"
                 placeholder="Email address"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none text-slate-900 text-base placeholder:text-slate-400 transition-all"
+                style={{
+                  width: "100%",
+                  height: "48px",
+                  padding: "0 16px",
+                  backgroundColor: "#FFFFFF",
+                  border: "1px solid #CBD5E1",
+                  borderRadius: "8px",
+                  fontSize: "15px",
+                  color: "#0F172A",
+                  boxSizing: "border-box",
+                  outline: "none"
+                }}
                 required
               />
             </div>
@@ -105,58 +185,95 @@ export default function Login() {
                 placeholder="Password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none text-slate-900 text-base placeholder:text-slate-400 transition-all"
+                style={{
+                  width: "100%",
+                  height: "48px",
+                  padding: "0 16px",
+                  backgroundColor: "#FFFFFF",
+                  border: "1px solid #CBD5E1",
+                  borderRadius: "8px",
+                  fontSize: "15px",
+                  color: "#0F172A",
+                  boxSizing: "border-box",
+                  outline: "none"
+                }}
                 required
               />
             </div>
 
-            {/* Remember Me & Forgot Password Row */}
-            <div className="flex items-center justify-between pt-1">
-              <label className="flex items-center gap-2 cursor-pointer select-none text-sm text-slate-600">
+            {/* Checkbox & Forgot Password */}
+            <div style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              fontSize: "14px",
+              marginTop: "2px"
+            }}>
+              <label style={{ display: "flex", alignItems: "center", gap: "8px", color: "#475569", cursor: "pointer" }}>
                 <input
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
+                  style={{ width: "16px", height: "16px", accentColor: "#2563EB", cursor: "pointer" }}
                 />
                 <span>Remember for 30 days</span>
               </label>
 
               <a
                 href="#forgot"
-                onClick={(e) => { e.preventDefault(); alert("Password reset link sent to registered email!"); }}
-                className="text-sm font-medium text-blue-600 hover:text-blue-700 transition-colors"
+                onClick={(e) => { e.preventDefault(); alert("Password reset link sent to your registered email!"); }}
+                style={{ color: "#2563EB", fontWeight: "500", textDecoration: "none" }}
               >
                 Forgot password
               </a>
             </div>
 
-            {/* Primary Action Button */}
+            {/* Primary Sign In Button */}
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 px-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-all duration-200 shadow-md shadow-blue-600/20 disabled:opacity-60 flex items-center justify-center gap-2 text-base"
+              style={{
+                width: "100%",
+                height: "48px",
+                backgroundColor: "#2563EB",
+                color: "#FFFFFF",
+                border: "none",
+                borderRadius: "8px",
+                fontSize: "15px",
+                fontWeight: "600",
+                cursor: "pointer",
+                marginTop: "6px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "8px",
+                opacity: loading ? 0.7 : 1
+              }}
             >
-              {loading ? (
-                <>
-                  <svg className="animate-spin h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-                  </svg>
-                  <span>Signing in...</span>
-                </>
-              ) : (
-                "Sign in"
-              )}
+              {loading ? "Signing in..." : "Sign in"}
             </button>
 
             {/* Google Sign In Button */}
             <button
               type="button"
               onClick={() => handleQuickDemo("student")}
-              className="w-full py-3 px-4 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-medium rounded-xl transition-all duration-150 flex items-center justify-center gap-3 text-base shadow-sm"
+              style={{
+                width: "100%",
+                height: "48px",
+                backgroundColor: "#FFFFFF",
+                color: "#334155",
+                border: "1px solid #CBD5E1",
+                borderRadius: "8px",
+                fontSize: "15px",
+                fontWeight: "500",
+                cursor: "pointer",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "10px"
+              }}
             >
-              <svg className="w-5 h-5" viewBox="0 0 24 24">
+              <svg style={{ width: "20px", height: "20px", minWidth: "20px", minHeight: "20px" }} viewBox="0 0 24 24">
                 <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z" />
                 <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.29v3.14C3.26 21.3 7.31 24 12 24z" />
                 <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.59H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.41l3.99-3.14z" />
@@ -166,23 +283,41 @@ export default function Login() {
             </button>
           </form>
 
-          {/* Quick Demo Access Bar */}
-          <div className="mt-8 pt-6 border-t border-slate-100 text-center">
-            <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">
+          {/* Instant Demo Access Buttons */}
+          <div style={{ marginTop: "24px", paddingTop: "20px", borderTop: "1px solid #F1F5F9", textAlign: "center" }}>
+            <p style={{ margin: "0 0 10px 0", fontSize: "12px", fontWeight: "600", color: "#94A3B8", textTransform: "uppercase", letterSpacing: "0.5px" }}>
               Instant Demo Access
             </p>
-            <div className="grid grid-cols-2 gap-2.5">
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
               <button
                 type="button"
                 onClick={() => handleQuickDemo("admin")}
-                className="py-2 px-3 bg-slate-100 hover:bg-slate-200/80 text-slate-700 rounded-lg text-xs font-semibold transition-colors"
+                style={{
+                  padding: "8px 12px",
+                  backgroundColor: "#F1F5F9",
+                  border: "none",
+                  borderRadius: "6px",
+                  fontSize: "13px",
+                  fontWeight: "600",
+                  color: "#334155",
+                  cursor: "pointer"
+                }}
               >
                 👑 Demo Admin
               </button>
               <button
                 type="button"
                 onClick={() => handleQuickDemo("student")}
-                className="py-2 px-3 bg-slate-100 hover:bg-slate-200/80 text-slate-700 rounded-lg text-xs font-semibold transition-colors"
+                style={{
+                  padding: "8px 12px",
+                  backgroundColor: "#F1F5F9",
+                  border: "none",
+                  borderRadius: "6px",
+                  fontSize: "13px",
+                  fontWeight: "600",
+                  color: "#334155",
+                  cursor: "pointer"
+                }}
               >
                 🎓 Demo Student
               </button>
@@ -190,9 +325,9 @@ export default function Login() {
           </div>
 
           {/* Footer Signup Link */}
-          <div className="mt-6 text-center text-sm text-slate-500">
+          <div style={{ marginTop: "24px", textAlign: "center", fontSize: "14px", color: "#64748B" }}>
             Don&apos;t have an account?{" "}
-            <Link to="/register" className="text-blue-600 hover:text-blue-700 font-semibold transition-colors">
+            <Link to="/register" style={{ color: "#2563EB", fontWeight: "600", textDecoration: "none" }}>
               Sign up
             </Link>
           </div>
@@ -200,8 +335,8 @@ export default function Login() {
         </div>
       </div>
 
-      {/* Page Footer */}
-      <div className="text-center text-xs text-slate-400 pb-2">
+      {/* Footer */}
+      <div style={{ textAlign: "center", fontSize: "12px", color: "#94A3B8", paddingBottom: "8px" }}>
         © 2026 PlacementPrep • Secure & Encrypted Login
       </div>
 

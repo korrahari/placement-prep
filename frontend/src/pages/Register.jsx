@@ -44,56 +44,143 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f7f9fc] flex flex-col justify-between p-6 text-slate-800 relative font-sans">
+    <div style={{
+      minHeight: "100vh",
+      backgroundColor: "#F4F5F7",
+      display: "flex",
+      flexDirection: "column",
+      justifyContent: "space-between",
+      padding: "24px",
+      fontFamily: "Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+      boxSizing: "border-box"
+    }}>
       
       {/* Top Left Brand / Logo */}
-      <div className="flex items-center gap-2.5 max-w-7xl mx-auto w-full pt-2">
-        <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white font-black shadow-md shadow-blue-500/20">
-          <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div style={{
+        display: "flex",
+        alignItems: "center",
+        gap: "10px",
+        maxWidth: "1200px",
+        width: "100%",
+        margin: "0 auto",
+        paddingTop: "8px"
+      }}>
+        <div style={{
+          width: "36px",
+          height: "36px",
+          backgroundColor: "#2563EB",
+          borderRadius: "10px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          color: "#FFFFFF"
+        }}>
+          <svg style={{ width: "20px", height: "20px", fill: "none", stroke: "currentColor" }} viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
           </svg>
         </div>
-        <span className="font-extrabold text-2xl tracking-tight text-slate-900">
-          Placement<span className="text-blue-600">Prep</span>
+        <span style={{
+          fontSize: "22px",
+          fontWeight: "800",
+          color: "#0F172A",
+          letterSpacing: "-0.5px"
+        }}>
+          PlacementPrep
         </span>
       </div>
 
-      {/* Main Centered Card Container */}
-      <div className="flex-1 flex items-center justify-center py-10 px-4">
-        <div className="w-full max-w-[460px] bg-white border border-slate-200/80 rounded-2xl shadow-xl shadow-slate-200/50 p-10 md:p-12 relative z-10">
+      {/* Main Centered Card */}
+      <div style={{
+        flex: 1,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: "40px 16px"
+      }}>
+        <div style={{
+          width: "100%",
+          maxWidth: "440px",
+          backgroundColor: "#FFFFFF",
+          border: "1px solid #E2E8F0",
+          borderRadius: "16px",
+          boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01)",
+          padding: "44px 40px",
+          boxSizing: "border-box"
+        }}>
           
-          {/* Header text */}
-          <div className="text-center mb-8">
-            <p className="text-slate-500 text-sm font-medium mb-1 tracking-wide">
+          {/* Header */}
+          <div style={{ marginBottom: "28px" }}>
+            <p style={{
+              margin: "0 0 6px 0",
+              fontSize: "14px",
+              fontWeight: "500",
+              color: "#64748B"
+            }}>
               Create your free account
             </p>
-            <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
+            <h1 style={{
+              margin: 0,
+              fontSize: "32px",
+              fontWeight: "800",
+              color: "#0F172A",
+              letterSpacing: "-0.5px"
+            }}>
               Get started
             </h1>
           </div>
 
           {error && (
-            <div className="mb-6 p-3.5 bg-red-50 border border-red-200 rounded-xl text-red-700 text-sm flex items-center justify-between">
+            <div style={{
+              marginBottom: "20px",
+              padding: "12px 14px",
+              backgroundColor: "#FEF2F2",
+              border: "1px solid #FCA5A5",
+              borderRadius: "10px",
+              color: "#991B1B",
+              fontSize: "14px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between"
+            }}>
               <span>{error}</span>
-              <button onClick={() => setError("")} className="text-red-500 hover:text-red-800 font-bold ml-2">✕</button>
+              <button onClick={() => setError("")} style={{ background: "none", border: "none", color: "#991B1B", fontWeight: "bold", cursor: "pointer" }}>✕</button>
             </div>
           )}
 
           {success && (
-            <div className="mb-6 p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-700 text-sm">
+            <div style={{
+              marginBottom: "20px",
+              padding: "12px 14px",
+              backgroundColor: "#ECFDF5",
+              border: "1px solid #A7F3D0",
+              borderRadius: "10px",
+              color: "#065F46",
+              fontSize: "14px"
+            }}>
               {success}
             </div>
           )}
 
           {/* Form */}
-          <form onSubmit={submit} className="space-y-5">
+          <form onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
             <div>
               <input
                 type="text"
                 placeholder="Full name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none text-slate-900 text-base placeholder:text-slate-400 transition-all"
+                style={{
+                  width: "100%",
+                  height: "48px",
+                  padding: "0 16px",
+                  backgroundColor: "#FFFFFF",
+                  border: "1px solid #CBD5E1",
+                  borderRadius: "8px",
+                  fontSize: "15px",
+                  color: "#0F172A",
+                  boxSizing: "border-box",
+                  outline: "none"
+                }}
                 required
               />
             </div>
@@ -104,7 +191,18 @@ export default function Register() {
                 placeholder="Email address"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none text-slate-900 text-base placeholder:text-slate-400 transition-all"
+                style={{
+                  width: "100%",
+                  height: "48px",
+                  padding: "0 16px",
+                  backgroundColor: "#FFFFFF",
+                  border: "1px solid #CBD5E1",
+                  borderRadius: "8px",
+                  fontSize: "15px",
+                  color: "#0F172A",
+                  boxSizing: "border-box",
+                  outline: "none"
+                }}
                 required
               />
             </div>
@@ -115,7 +213,18 @@ export default function Register() {
                 placeholder="Create a password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none text-slate-900 text-base placeholder:text-slate-400 transition-all"
+                style={{
+                  width: "100%",
+                  height: "48px",
+                  padding: "0 16px",
+                  backgroundColor: "#FFFFFF",
+                  border: "1px solid #CBD5E1",
+                  borderRadius: "8px",
+                  fontSize: "15px",
+                  color: "#0F172A",
+                  boxSizing: "border-box",
+                  outline: "none"
+                }}
                 required
               />
             </div>
@@ -124,26 +233,32 @@ export default function Register() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 px-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-all duration-200 shadow-md shadow-blue-600/20 disabled:opacity-60 flex items-center justify-center gap-2 text-base"
+              style={{
+                width: "100%",
+                height: "48px",
+                backgroundColor: "#2563EB",
+                color: "#FFFFFF",
+                border: "none",
+                borderRadius: "8px",
+                fontSize: "15px",
+                fontWeight: "600",
+                cursor: "pointer",
+                marginTop: "6px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "8px",
+                opacity: loading ? 0.7 : 1
+              }}
             >
-              {loading ? (
-                <>
-                  <svg className="animate-spin h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-                  </svg>
-                  <span>Creating account...</span>
-                </>
-              ) : (
-                "Create account"
-              )}
+              {loading ? "Creating account..." : "Create account"}
             </button>
           </form>
 
           {/* Footer Signup Link */}
-          <div className="mt-8 text-center text-sm text-slate-500">
+          <div style={{ marginTop: "28px", textAlign: "center", fontSize: "14px", color: "#64748B" }}>
             Already have an account?{" "}
-            <Link to="/" className="text-blue-600 hover:text-blue-700 font-semibold transition-colors">
+            <Link to="/" style={{ color: "#2563EB", fontWeight: "600", textDecoration: "none" }}>
               Sign in
             </Link>
           </div>
@@ -151,8 +266,8 @@ export default function Register() {
         </div>
       </div>
 
-      {/* Page Footer */}
-      <div className="text-center text-xs text-slate-400 pb-2">
+      {/* Footer */}
+      <div style={{ textAlign: "center", fontSize: "12px", color: "#94A3B8", paddingBottom: "8px" }}>
         © 2026 PlacementPrep • Terms & Privacy
       </div>
 
