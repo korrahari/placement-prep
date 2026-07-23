@@ -1,6 +1,6 @@
+import React, { useState } from "react";
 import { useParams } from "react-router-dom";
 import Editor from "@monaco-editor/react";
-import { useState } from "react";
 import codingQuestions from "../data/codingQuestions";
 
 export default function QuestionDetails() {
@@ -11,9 +11,7 @@ export default function QuestionDetails() {
   );
 
   const [language, setLanguage] = useState("javascript");
-
   const [code, setCode] = useState("// Write your solution here");
-
   const [output, setOutput] = useState("");
 
   if (!question) {
