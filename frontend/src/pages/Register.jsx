@@ -6,7 +6,6 @@ export default function Register() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -45,150 +44,118 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4 relative overflow-hidden text-slate-100">
-      {/* Background Glow Accents */}
-      <div className="absolute top-1/4 -right-20 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none"></div>
-      <div className="absolute bottom-1/4 -left-20 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
-
-      <div className="w-full max-w-4xl bg-slate-900/80 backdrop-blur-xl border border-slate-800 rounded-2xl shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2 relative z-10">
-        
-        {/* Left Hero Section */}
-        <div className="bg-gradient-to-br from-indigo-900/50 via-slate-900 to-blue-950/60 p-8 flex flex-col justify-between border-b md:border-b-0 md:border-r border-slate-800/80">
-          <div>
-            <div className="flex items-center gap-3 mb-8">
-              <div className="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center font-bold text-xl shadow-lg shadow-indigo-500/30">
-                ⚡
-              </div>
-              <span className="font-extrabold text-2xl tracking-tight bg-gradient-to-r from-indigo-400 to-blue-300 bg-clip-text text-transparent">
-                PlacementPrep
-              </span>
-            </div>
-
-            <h2 className="text-3xl font-bold mb-4 leading-tight">
-              Start Your Placement Journey Today
-            </h2>
-            <p className="text-slate-400 text-sm mb-6 leading-relaxed">
-              Join thousands of engineering students preparing for top software roles with structured practice and AI guidance.
-            </p>
-
-            <div className="space-y-3 text-sm">
-              <div className="flex items-center gap-3 text-slate-300">
-                <span className="text-indigo-400 font-bold">✓</span> Personalized Learning Dashboard
-              </div>
-              <div className="flex items-center gap-3 text-slate-300">
-                <span className="text-indigo-400 font-bold">✓</span> Interactive Mock Technical Interviews
-              </div>
-              <div className="flex items-center gap-3 text-slate-300">
-                <span className="text-indigo-400 font-bold">✓</span> Weekly Coding Contests & Leaderboards
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-8 pt-6 border-t border-slate-800/60 text-xs text-slate-500">
-            © 2026 PlacementPrep • Free Registration
-          </div>
+    <div className="min-h-screen bg-[#f7f9fc] flex flex-col justify-between p-6 text-slate-800 relative font-sans">
+      
+      {/* Top Left Brand / Logo */}
+      <div className="flex items-center gap-2.5 max-w-7xl mx-auto w-full pt-2">
+        <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white font-black shadow-md shadow-blue-500/20">
+          <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+          </svg>
         </div>
+        <span className="font-extrabold text-2xl tracking-tight text-slate-900">
+          Placement<span className="text-blue-600">Prep</span>
+        </span>
+      </div>
 
-        {/* Right Form Section */}
-        <div className="p-8 flex flex-col justify-center">
-          <div className="mb-6">
-            <h3 className="text-2xl font-bold text-white mb-1">Create Account</h3>
-            <p className="text-slate-400 text-sm">Fill in your details to get started</p>
+      {/* Main Centered Card Container */}
+      <div className="flex-1 flex items-center justify-center py-10 px-4">
+        <div className="w-full max-w-[460px] bg-white border border-slate-200/80 rounded-2xl shadow-xl shadow-slate-200/50 p-10 md:p-12 relative z-10">
+          
+          {/* Header text */}
+          <div className="text-center mb-8">
+            <p className="text-slate-500 text-sm font-medium mb-1 tracking-wide">
+              Create your free account
+            </p>
+            <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
+              Get started
+            </h1>
           </div>
 
           {error && (
-            <div className="mb-4 p-3 bg-red-950/60 border border-red-800/80 rounded-xl text-red-200 text-sm flex items-center justify-between">
+            <div className="mb-6 p-3.5 bg-red-50 border border-red-200 rounded-xl text-red-700 text-sm flex items-center justify-between">
               <span>{error}</span>
-              <button onClick={() => setError("")} className="text-red-400 hover:text-white font-bold ml-2">✕</button>
+              <button onClick={() => setError("")} className="text-red-500 hover:text-red-800 font-bold ml-2">✕</button>
             </div>
           )}
 
           {success && (
-            <div className="mb-4 p-3 bg-emerald-950/60 border border-emerald-800/80 rounded-xl text-emerald-200 text-sm">
+            <div className="mb-6 p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-700 text-sm">
               {success}
             </div>
           )}
 
-          <form onSubmit={submit} className="space-y-4">
+          {/* Form */}
+          <form onSubmit={submit} className="space-y-5">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
-                Full Name
-              </label>
               <input
                 type="text"
-                placeholder="John Doe"
+                placeholder="Full name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl bg-slate-800/90 border border-slate-700 focus:border-indigo-500 focus:outline-none text-white text-sm transition-all duration-200"
+                className="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none text-slate-900 text-base placeholder:text-slate-400 transition-all"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
-                Email Address
-              </label>
               <input
                 type="email"
-                placeholder="name@company.com"
+                placeholder="Email address"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl bg-slate-800/90 border border-slate-700 focus:border-indigo-500 focus:outline-none text-white text-sm transition-all duration-200"
+                className="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none text-slate-900 text-base placeholder:text-slate-400 transition-all"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
-                Password
-              </label>
-              <div className="relative">
-                <input
-                  type={showPassword ? "text" : "password"}
-                  placeholder="••••••••"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl bg-slate-800/90 border border-slate-700 focus:border-indigo-500 focus:outline-none text-white text-sm transition-all duration-200 pr-12"
-                  required
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs px-2 py-1"
-                >
-                  {showPassword ? "Hide" : "Show"}
-                </button>
-              </div>
+              <input
+                type="password"
+                placeholder="Create a password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none text-slate-900 text-base placeholder:text-slate-400 transition-all"
+                required
+              />
             </div>
 
+            {/* Primary Action Button */}
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 px-4 bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-semibold rounded-xl transition-all duration-200 shadow-lg shadow-indigo-600/25 disabled:opacity-50 flex items-center justify-center gap-2"
+              className="w-full py-3.5 px-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-all duration-200 shadow-md shadow-blue-600/20 disabled:opacity-60 flex items-center justify-center gap-2 text-base"
             >
               {loading ? (
                 <>
-                  <svg className="animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+                  <svg className="animate-spin h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
                     <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                     <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
                   </svg>
-                  <span>Creating Account...</span>
+                  <span>Creating account...</span>
                 </>
               ) : (
-                "Register Now"
+                "Create account"
               )}
             </button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-slate-400">
+          {/* Footer Signup Link */}
+          <div className="mt-8 text-center text-sm text-slate-500">
             Already have an account?{" "}
-            <Link to="/" className="text-indigo-400 hover:text-indigo-300 font-semibold transition-colors">
-              Sign In
+            <Link to="/" className="text-blue-600 hover:text-blue-700 font-semibold transition-colors">
+              Sign in
             </Link>
-          </p>
-        </div>
+          </div>
 
+        </div>
       </div>
+
+      {/* Page Footer */}
+      <div className="text-center text-xs text-slate-400 pb-2">
+        © 2026 PlacementPrep • Terms & Privacy
+      </div>
+
     </div>
   );
 }

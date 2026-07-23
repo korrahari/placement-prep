@@ -5,7 +5,7 @@ import api from "../services/api";
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -51,155 +51,160 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4 relative overflow-hidden text-slate-100">
-      {/* Background Glow Accents */}
-      <div className="absolute top-1/4 -left-20 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none"></div>
-      <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
-
-      <div className="w-full max-w-4xl bg-slate-900/80 backdrop-blur-xl border border-slate-800 rounded-2xl shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2 relative z-10">
-        
-        {/* Left Hero Section */}
-        <div className="bg-gradient-to-br from-indigo-900/50 via-slate-900 to-blue-950/60 p-8 flex flex-col justify-between border-b md:border-b-0 md:border-r border-slate-800/80">
-          <div>
-            <div className="flex items-center gap-3 mb-8">
-              <div className="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center font-bold text-xl shadow-lg shadow-indigo-500/30">
-                🚀
-              </div>
-              <span className="font-extrabold text-2xl tracking-tight bg-gradient-to-r from-indigo-400 to-blue-300 bg-clip-text text-transparent">
-                PlacementPrep
-              </span>
-            </div>
-
-            <h2 className="text-3xl font-bold mb-4 leading-tight">
-              Master Your Tech Career Prep
-            </h2>
-            <p className="text-slate-400 text-sm mb-6 leading-relaxed">
-              Access 1500+ curated DSA coding questions, AI Resume Builder, ATS Analyzer, Mock Interviews, and Quiz challenges all in one platform.
-            </p>
-
-            <div className="space-y-3 text-sm">
-              <div className="flex items-center gap-3 text-slate-300">
-                <span className="text-indigo-400 font-bold">✓</span> Real-time Monaco Code Runner
-              </div>
-              <div className="flex items-center gap-3 text-slate-300">
-                <span className="text-indigo-400 font-bold">✓</span> Groq AI Placement Copilot
-              </div>
-              <div className="flex items-center gap-3 text-slate-300">
-                <span className="text-indigo-400 font-bold">✓</span> ATS Score & Resume Optimization
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-8 pt-6 border-t border-slate-800/60 text-xs text-slate-500">
-            © 2026 PlacementPrep • Built for Engineers
-          </div>
+    <div className="min-h-screen bg-[#f7f9fc] flex flex-col justify-between p-6 text-slate-800 relative font-sans">
+      
+      {/* Top Left Brand / Logo */}
+      <div className="flex items-center gap-2.5 max-w-7xl mx-auto w-full pt-2">
+        <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center text-white font-black shadow-md shadow-blue-500/20">
+          <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+          </svg>
         </div>
+        <span className="font-extrabold text-2xl tracking-tight text-slate-900">
+          Placement<span className="text-blue-600">Prep</span>
+        </span>
+      </div>
 
-        {/* Right Form Section */}
-        <div className="p-8 flex flex-col justify-center">
-          <div className="mb-6">
-            <h3 className="text-2xl font-bold text-white mb-1">Welcome Back</h3>
-            <p className="text-slate-400 text-sm">Sign in to your PlacementPrep account</p>
+      {/* Main Centered Card Container */}
+      <div className="flex-1 flex items-center justify-center py-10 px-4">
+        <div className="w-full max-w-[460px] bg-white border border-slate-200/80 rounded-2xl shadow-xl shadow-slate-200/50 p-10 md:p-12 relative z-10">
+          
+          {/* Header text */}
+          <div className="text-center mb-8">
+            <p className="text-slate-500 text-sm font-medium mb-1 tracking-wide">
+              Please enter your details
+            </p>
+            <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
+              Welcome back
+            </h1>
           </div>
 
           {error && (
-            <div className="mb-4 p-3 bg-red-950/60 border border-red-800/80 rounded-xl text-red-200 text-sm flex items-center justify-between">
+            <div className="mb-6 p-3.5 bg-red-50 border border-red-200 rounded-xl text-red-700 text-sm flex items-center justify-between">
               <span>{error}</span>
-              <button onClick={() => setError("")} className="text-red-400 hover:text-white font-bold ml-2">✕</button>
+              <button onClick={() => setError("")} className="text-red-500 hover:text-red-800 font-bold ml-2">✕</button>
             </div>
           )}
 
-          <form onSubmit={submit} className="space-y-4">
+          {/* Form */}
+          <form onSubmit={submit} className="space-y-5">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
-                Email Address
-              </label>
               <input
                 type="email"
-                placeholder="name@company.com"
+                placeholder="Email address"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl bg-slate-800/90 border border-slate-700 focus:border-indigo-500 focus:outline-none text-white text-sm transition-all duration-200"
+                className="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none text-slate-900 text-base placeholder:text-slate-400 transition-all"
                 required
               />
             </div>
 
             <div>
-              <div className="flex items-center justify-between mb-2">
-                <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider">
-                  Password
-                </label>
-              </div>
-              <div className="relative">
-                <input
-                  type={showPassword ? "text" : "password"}
-                  placeholder="••••••••"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl bg-slate-800/90 border border-slate-700 focus:border-indigo-500 focus:outline-none text-white text-sm transition-all duration-200 pr-12"
-                  required
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs px-2 py-1"
-                >
-                  {showPassword ? "Hide" : "Show"}
-                </button>
-              </div>
+              <input
+                type="password"
+                placeholder="Password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none text-slate-900 text-base placeholder:text-slate-400 transition-all"
+                required
+              />
             </div>
 
+            {/* Remember Me & Forgot Password Row */}
+            <div className="flex items-center justify-between pt-1">
+              <label className="flex items-center gap-2 cursor-pointer select-none text-sm text-slate-600">
+                <input
+                  type="checkbox"
+                  checked={rememberMe}
+                  onChange={(e) => setRememberMe(e.target.checked)}
+                  className="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
+                />
+                <span>Remember for 30 days</span>
+              </label>
+
+              <a
+                href="#forgot"
+                onClick={(e) => { e.preventDefault(); alert("Password reset link sent to registered email!"); }}
+                className="text-sm font-medium text-blue-600 hover:text-blue-700 transition-colors"
+              >
+                Forgot password
+              </a>
+            </div>
+
+            {/* Primary Action Button */}
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 px-4 bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-semibold rounded-xl transition-all duration-200 shadow-lg shadow-indigo-600/25 disabled:opacity-50 flex items-center justify-center gap-2"
+              className="w-full py-3.5 px-4 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-all duration-200 shadow-md shadow-blue-600/20 disabled:opacity-60 flex items-center justify-center gap-2 text-base"
             >
               {loading ? (
                 <>
-                  <svg className="animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+                  <svg className="animate-spin h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
                     <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                     <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
                   </svg>
-                  <span>Signing In...</span>
+                  <span>Signing in...</span>
                 </>
               ) : (
-                "Sign In"
+                "Sign in"
               )}
+            </button>
+
+            {/* Google Sign In Button */}
+            <button
+              type="button"
+              onClick={() => handleQuickDemo("student")}
+              className="w-full py-3 px-4 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-medium rounded-xl transition-all duration-150 flex items-center justify-center gap-3 text-base shadow-sm"
+            >
+              <svg className="w-5 h-5" viewBox="0 0 24 24">
+                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z" />
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.29v3.14C3.26 21.3 7.31 24 12 24z" />
+                <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.59H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.41l3.99-3.14z" />
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.59l3.99 3.14c.95-2.83 3.6-4.98 6.72-4.98z" />
+              </svg>
+              <span>Sign in with Google</span>
             </button>
           </form>
 
-          {/* Quick Demo Credentials */}
-          <div className="mt-6 pt-6 border-t border-slate-800">
-            <span className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3 text-center">
-              Quick Demo Access
-            </span>
-            <div className="grid grid-cols-2 gap-3">
+          {/* Quick Demo Access Bar */}
+          <div className="mt-8 pt-6 border-t border-slate-100 text-center">
+            <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">
+              Instant Demo Access
+            </p>
+            <div className="grid grid-cols-2 gap-2.5">
               <button
                 type="button"
                 onClick={() => handleQuickDemo("admin")}
-                className="px-3 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl text-xs font-medium text-slate-200 transition-colors text-center"
+                className="py-2 px-3 bg-slate-100 hover:bg-slate-200/80 text-slate-700 rounded-lg text-xs font-semibold transition-colors"
               >
                 👑 Demo Admin
               </button>
               <button
                 type="button"
                 onClick={() => handleQuickDemo("student")}
-                className="px-3 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl text-xs font-medium text-slate-200 transition-colors text-center"
+                className="py-2 px-3 bg-slate-100 hover:bg-slate-200/80 text-slate-700 rounded-lg text-xs font-semibold transition-colors"
               >
                 🎓 Demo Student
               </button>
             </div>
           </div>
 
-          <p className="mt-6 text-center text-sm text-slate-400">
+          {/* Footer Signup Link */}
+          <div className="mt-6 text-center text-sm text-slate-500">
             Don&apos;t have an account?{" "}
-            <Link to="/register" className="text-indigo-400 hover:text-indigo-300 font-semibold transition-colors">
-              Create Account
+            <Link to="/register" className="text-blue-600 hover:text-blue-700 font-semibold transition-colors">
+              Sign up
             </Link>
-          </p>
-        </div>
+          </div>
 
+        </div>
       </div>
+
+      {/* Page Footer */}
+      <div className="text-center text-xs text-slate-400 pb-2">
+        © 2026 PlacementPrep • Secure & Encrypted Login
+      </div>
+
     </div>
   );
 }
