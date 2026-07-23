@@ -1,9 +1,7 @@
 import React from "react";
-import {
-  BrowserRouter,
-  Routes,
-  Route,
-} from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+import Layout from "./components/Layout";
 
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -36,121 +34,30 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Public Authentication */}
+        <Route path="/" element={<Login />} />
+        <Route path="/register" element={<Register />} />
 
-        {/* Authentication */}
-
-        <Route
-          path="/"
-          element={<Login />}
-        />
-
-        <Route
-          path="/register"
-          element={<Register />}
-        />
-
-        {/* Dashboard */}
-
-        <Route
-          path="/dashboard"
-          element={<Dashboard />}
-        />
-
-        {/* Resume */}
-
-        <Route
-          path="/resume-builder"
-          element={<ResumeBuilder />}
-        />
-
-        <Route
-          path="/resume-analyzer"
-          element={<ResumeAnalyzer />}
-        />
-
-        <Route
-          path="/ats"
-          element={<ATS />}
-        />
-
-        {/* AI */}
-
-        <Route
-          path="/copilot"
-          element={<Copilot />}
-        />
-
-        <Route
-          path="/mock"
-          element={<MockInterview />}
-        />
-
-        {/* Coding */}
-
-        <Route
-          path="/coding"
-          element={<CodingPractice />}
-        />
-
-        <Route
-          path="/coding/:id"
-          element={<ProblemDetail />}
-        />
-
-        {/* Quiz */}
-
-        <Route
-          path="/quiz"
-          element={<Quiz />}
-        />
-
-        {/* Jobs */}
-
-        <Route
-          path="/jobs"
-          element={<Jobs />}
-        />
-
-        {/* Contest */}
-
-        <Route
-          path="/leaderboard"
-          element={<Leaderboard />}
-        />
-
-        <Route
-          path="/contest"
-          element={<Contest />}
-        />
-        <Route
-  path="/linkedin"
-  element={<LinkedInOptimizer />}
-/>
-
-        <Route
-          path="/contest-history"
-          element={<ContestHistory />}
-        />
-
-        {/* GitHub */}
-
-        <Route
-          path="/github"
-          element={<GitHubAnalyzer />}
-        />
-
-        {/* Profile */}
-
-        <Route
-          path="/profile"
-          element={<Profile />}
-        />
-
-        <Route
-          path="/history"
-          element={<SubmissionHistory />}
-        />
-
+        {/* Authenticated Platform Pages wrapped with Layout Sidebar */}
+        <Route element={<Layout />}>
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/resume-builder" element={<ResumeBuilder />} />
+          <Route path="/resume-analyzer" element={<ResumeAnalyzer />} />
+          <Route path="/ats" element={<ATS />} />
+          <Route path="/copilot" element={<Copilot />} />
+          <Route path="/mock" element={<MockInterview />} />
+          <Route path="/coding" element={<CodingPractice />} />
+          <Route path="/coding/:id" element={<ProblemDetail />} />
+          <Route path="/quiz" element={<Quiz />} />
+          <Route path="/jobs" element={<Jobs />} />
+          <Route path="/leaderboard" element={<Leaderboard />} />
+          <Route path="/contest" element={<Contest />} />
+          <Route path="/contest-history" element={<ContestHistory />} />
+          <Route path="/linkedin" element={<LinkedInOptimizer />} />
+          <Route path="/github" element={<GitHubAnalyzer />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/history" element={<SubmissionHistory />} />
+        </Route>
       </Routes>
     </BrowserRouter>
   );
