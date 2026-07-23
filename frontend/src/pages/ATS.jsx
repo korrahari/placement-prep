@@ -14,11 +14,22 @@ export default function ATS() {
       { label: "Experience", percent: 68, color: "bg-amber-500" },
       { label: "Education", percent: 82, color: "bg-blue-500" },
     ],
+    strengths: [
+      "Strong technical coverage for Full-Stack & Frontend development roles.",
+      "Clear contact information and professional GitHub/LinkedIn profiles.",
+      "Standard document typography and well-formatted section headers."
+    ],
+    weaknesses: [
+      "Project descriptions lack quantifiable impact metrics (e.g., '% performance boost').",
+      "Limited mention of Cloud DevOps tools (Docker, AWS, CI/CD).",
+      "Career summary can be tailored more specifically to target job descriptions."
+    ],
+    missingSkills: ["Docker", "AWS / Cloud", "GraphQL", "CI/CD Pipelines", "System Design"],
     suggestions: [
-      "Great! You have included relevant keywords.",
+      "Great! You have included relevant technical keywords.",
       "Add more quantifiable achievements in your experience section.",
-      "Try to include more skills related to the target job description.",
-      "Ensure standard font styles and clear section headings."
+      "Include key missing skills like Docker and Cloud deployment.",
+      "Ensure standard font styles and clear bullet point formatting."
     ]
   });
 
@@ -51,6 +62,15 @@ export default function ATS() {
             { label: "Experience", percent: 72, color: "bg-amber-500" },
             { label: "Education", percent: 80, color: "bg-blue-500" },
           ],
+          strengths: res.data.strengths || [
+            "Good tech stack diversity across JavaScript, React, and Node.js.",
+            "Well-structured educational background and project summaries."
+          ],
+          weaknesses: res.data.weaknesses || [
+            "Add quantitative metrics to demonstrate measurable business impact.",
+            "Tailor project tech keywords to target software role descriptions."
+          ],
+          missingSkills: res.data.missingSkills || ["TypeScript", "Docker", "System Design", "Microservices"],
           suggestions: res.data.suggestions || [
             "Include more quantifiable achievements in project descriptions.",
             "Align key tech skills with target job postings."
@@ -85,7 +105,7 @@ export default function ATS() {
       {/* Main Grid Section */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         
-        {/* Left Card: Circular Gauge Score & Suggestions */}
+        {/* Left Card: Circular Gauge Score & Summary */}
         <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-8 flex flex-col justify-between shadow-xl">
           <div>
             {/* Score Ring */}
@@ -120,25 +140,43 @@ export default function ATS() {
               </p>
             </div>
 
-            {/* Suggestions List */}
-            <div className="mt-8 pt-6 border-t border-slate-800 space-y-3">
-              <h3 className="text-base font-bold text-white mb-3">Suggestions</h3>
-              {scoreData.suggestions.map((item, index) => (
-                <div key={index} className="flex items-start gap-2.5 text-sm text-slate-300">
-                  <span className="text-emerald-400 shrink-0 mt-0.5">✅</span>
-                  <span>{item}</span>
+            {/* Quick Upload Box */}
+            <div className="mt-6 pt-6 border-t border-slate-800 space-y-4">
+              <label className="block w-full cursor-pointer">
+                <input
+                  type="file"
+                  accept=".pdf,.doc,.docx"
+                  onChange={handleFileChange}
+                  className="hidden"
+                />
+                <div className="w-full border-2 border-dashed border-slate-700 hover:border-indigo-500 bg-slate-950/60 rounded-2xl p-5 text-center transition-colors">
+                  <span className="text-2xl block mb-1">📁</span>
+                  <span className="text-xs font-semibold text-slate-200 block">
+                    {file ? file.name : "Click to choose PDF or DOCX resume"}
+                  </span>
+                  <span className="text-[11px] text-slate-500 block mt-0.5">
+                    Supported formats: .pdf, .docx (Max 10MB)
+                  </span>
                 </div>
-              ))}
+              </label>
+
+              <button
+                onClick={checkATS}
+                disabled={loading || !file}
+                className="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-semibold rounded-xl transition-all shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2 text-sm"
+              >
+                {loading ? "Analyzing Resume..." : "Upload & Re-Scan Resume"}
+              </button>
             </div>
           </div>
         </div>
 
-        {/* Right Card: Score Breakdown & File Upload */}
-        <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-8 flex flex-col justify-between shadow-xl">
+        {/* Right Card: Score Breakdown */}
+        <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-8 shadow-xl flex flex-col justify-between">
           <div>
             <h2 className="text-xl font-bold text-white mb-6">Score Breakdown</h2>
 
-            <div className="space-y-6">
+            <div className="space-y-5">
               {scoreData.breakdown.map((item, index) => (
                 <div key={index} className="space-y-2">
                   <div className="flex justify-between text-sm">
@@ -156,37 +194,74 @@ export default function ATS() {
             </div>
           </div>
 
-          {/* Upload Area */}
-          <div className="mt-8 pt-6 border-t border-slate-800 space-y-4">
-            <label className="block w-full cursor-pointer">
-              <input
-                type="file"
-                accept=".pdf,.doc,.docx"
-                onChange={handleFileChange}
-                className="hidden"
-              />
-              <div className="w-full border-2 border-dashed border-slate-700 hover:border-indigo-500 bg-slate-950/60 rounded-2xl p-6 text-center transition-colors">
-                <span className="text-3xl block mb-2">📁</span>
-                <span className="text-sm font-semibold text-slate-200 block">
-                  {file ? file.name : "Click to choose PDF or DOCX resume"}
+          {/* Missing Skills Chips */}
+          <div className="mt-8 pt-6 border-t border-slate-800">
+            <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">
+              📌 Recommended Missing Skills
+            </h3>
+            <div className="flex flex-wrap gap-2">
+              {scoreData.missingSkills.map((skill, i) => (
+                <span
+                  key={i}
+                  className="px-3 py-1 bg-amber-500/10 text-amber-300 border border-amber-500/20 rounded-full text-xs font-semibold"
+                >
+                  +{skill}
                 </span>
-                <span className="text-xs text-slate-500 block mt-1">
-                  Supported formats: .pdf, .docx (Max 10MB)
-                </span>
-              </div>
-            </label>
+              ))}
+            </div>
+          </div>
+        </div>
 
-            <button
-              onClick={checkATS}
-              disabled={loading || !file}
-              className="w-full py-3.5 px-4 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-semibold rounded-xl transition-all shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2 text-sm"
-            >
-              {loading ? (
-                <span>Analyzing Resume...</span>
-              ) : (
-                <span>Upload New Resume</span>
-              )}
-            </button>
+      </div>
+
+      {/* Bottom Section: Strengths, Weaknesses & Suggestions Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        {/* Strengths Card */}
+        <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+          <div className="flex items-center gap-2">
+            <span className="text-xl">✅</span>
+            <h3 className="text-base font-bold text-emerald-400">Key Strengths</h3>
+          </div>
+          <div className="space-y-3">
+            {scoreData.strengths.map((item, index) => (
+              <div key={index} className="flex items-start gap-2.5 text-xs text-slate-300 leading-relaxed">
+                <span className="text-emerald-400 font-bold shrink-0">•</span>
+                <span>{item}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Weaknesses Card */}
+        <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+          <div className="flex items-center gap-2">
+            <span className="text-xl">❌</span>
+            <h3 className="text-base font-bold text-rose-400">Areas for Improvement</h3>
+          </div>
+          <div className="space-y-3">
+            {scoreData.weaknesses.map((item, index) => (
+              <div key={index} className="flex items-start gap-2.5 text-xs text-slate-300 leading-relaxed">
+                <span className="text-rose-400 font-bold shrink-0">•</span>
+                <span>{item}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Suggestions Card */}
+        <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+          <div className="flex items-center gap-2">
+            <span className="text-xl">💡</span>
+            <h3 className="text-base font-bold text-indigo-400">ATS Optimization Suggestions</h3>
+          </div>
+          <div className="space-y-3">
+            {scoreData.suggestions.map((item, index) => (
+              <div key={index} className="flex items-start gap-2.5 text-xs text-slate-300 leading-relaxed">
+                <span className="text-indigo-400 font-bold shrink-0">•</span>
+                <span>{item}</span>
+              </div>
+            ))}
           </div>
         </div>
 

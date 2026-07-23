@@ -10,7 +10,6 @@ import Dashboard from "./pages/Dashboard";
 import Copilot from "./pages/Copilot";
 
 import ResumeBuilder from "./pages/ResumeBuilder";
-import ResumeAnalyzer from "./pages/ResumeAnalyzer";
 import ATS from "./pages/ATS";
 
 import CodingPractice from "./pages/CodingPractice";
@@ -42,7 +41,6 @@ export default function App() {
         <Route element={<Layout />}>
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/resume-builder" element={<ResumeBuilder />} />
-          <Route path="/resume-analyzer" element={<ResumeAnalyzer />} />
           <Route path="/ats" element={<ATS />} />
           <Route path="/copilot" element={<Copilot />} />
           <Route path="/mock" element={<MockInterview />} />

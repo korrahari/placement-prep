@@ -1,24 +1,4 @@
-const pdf = require('pdf-parse');
-const Resume = require('../models/Resume');
 const axios = require('axios');
-
-exports.analyzeResume = async (req, res) => {
-  try {
-    const buffer = req.file?.buffer;
-    let text = req.body.text || '';
-    if (buffer) {
-      const parsed = await pdf(buffer);
-      text = parsed.text;
-    }
-    const saved = await Resume.create({ user: req.user._id, originalName: req.file?.originalname, text });
-    const suggestions = [];
-    if (!/Experience/i.test(text)) suggestions.push('Add an Experience section');
-    if (!/Projects/i.test(text)) suggestions.push('Highlight projects with metrics');
-    res.json({ resume: saved, suggestions });
-  } catch (err) {
-    res.status(500).json({ message: err.message });
-  }
-};
 
 exports.atsScore = async (req, res) => {
   const { text, jobDescription } = req.body;

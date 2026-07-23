@@ -16,7 +16,6 @@ export default function Sidebar() {
     { path: "/copilot", label: "Placement Copilot", icon: "🤖" },
     { path: "/mock", label: "Mock Interview", icon: "🎤" },
     { path: "/ats", label: "ATS Checker", icon: "📊" },
-    { path: "/resume-analyzer", label: "Resume Analyzer", icon: "📄" },
     { path: "/resume-builder", label: "Resume Builder", icon: "📝" },
     { path: "/quiz", label: "Aptitude Quiz", icon: "🧠" },
     { path: "/contest", label: "Weekly Contest", icon: "🏆" },
