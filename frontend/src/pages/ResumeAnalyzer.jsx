@@ -1,7 +1,5 @@
 import React, { useState } from "react";
-import axios from "axios";
-
-axios.defaults.baseURL = "http://localhost:4000";
+import api from "../services/api";
 
 export default function ResumeAnalyzer() {
   const [file, setFile] = useState(null);
@@ -19,14 +17,11 @@ export default function ResumeAnalyzer() {
       const fd = new FormData();
       fd.append("resume", file);
 
-      const token = localStorage.getItem("token");
-
-      const res = await axios.post(
+      const res = await api.post(
         "/api/ai/resume",
         fd,
         {
           headers: {
-            Authorization: `Bearer ${token}`,
             "Content-Type": "multipart/form-data",
           },
         }

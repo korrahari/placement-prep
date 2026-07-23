@@ -1,5 +1,5 @@
 import React, { useState, useRef } from "react";
-import axios from "axios";
+import api from "../services/api";
 import jsPDF from "jspdf";
 import html2canvas from "html2canvas";
 import {
@@ -76,8 +76,8 @@ export default function ResumeBuilder() {
 
   const saveResume = async () => {
     try {
-      await axios.post(
-        "http://localhost:4000/api/resumebuilder/save",
+      await api.post(
+        "/api/resumebuilder/save",
         resume
       );
 
@@ -94,8 +94,8 @@ export default function ResumeBuilder() {
   };
   const loadResume = async () => {
   try {
-    const res = await axios.get(
-      "http://localhost:4000/api/resumebuilder"
+    const res = await api.get(
+      "/api/resumebuilder"
     );
 
     if (res.data.length > 0) {
@@ -115,9 +115,9 @@ export default function ResumeBuilder() {
 
   try {
 
-    const res = await axios.post(
+    const res = await api.post(
 
-      "http://localhost:4000/api/resumebuilder/improve",
+      "/api/resumebuilder/improve",
 
       resume
 

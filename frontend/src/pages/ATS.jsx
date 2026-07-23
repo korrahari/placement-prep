@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import axios from "axios";
+import api from "../services/api";
 
 export default function ATS() {
   const [file, setFile] = useState(null);
@@ -18,8 +18,8 @@ export default function ATS() {
     try {
       setLoading(true);
 
-      const res = await axios.post(
-        "http://localhost:4000/api/ats/check",
+      const res = await api.post(
+        "/api/ats/check",
         formData,
         {
           headers: {

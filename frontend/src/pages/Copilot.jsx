@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
-import axios from "axios";
+import api from "../services/api";
 
 export default function Copilot() {
   const [question, setQuestion] = useState("");
@@ -24,8 +24,8 @@ export default function Copilot() {
 
   const loadHistory = async () => {
     try {
-      const res = await axios.get(
-        "http://localhost:4000/api/copilot/history"
+      const res = await api.get(
+        "/api/copilot/history"
       );
 
       setHistory(res.data);
@@ -44,8 +44,8 @@ export default function Copilot() {
 
       setQuestion("");
 
-      const res = await axios.post(
-        "http://localhost:4000/api/copilot",
+      const res = await api.post(
+        "/api/copilot",
         {
           question: userQuestion,
           chatId: currentChatId,
@@ -93,8 +93,8 @@ export default function Copilot() {
 
   const deleteChat = async (id) => {
     try {
-      await axios.delete(
-        `http://localhost:4000/api/copilot/${id}`
+      await api.delete(
+        `/api/copilot/${id}`
       );
 
       if (currentChatId === id) {

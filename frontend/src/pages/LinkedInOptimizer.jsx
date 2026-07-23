@@ -1,7 +1,5 @@
 import React, { useState } from "react";
-import axios from "axios";
-
-axios.defaults.baseURL = "http://localhost:4000";
+import api from "../services/api";
 
 export default function LinkedInOptimizer() {
   const [headline, setHeadline] = useState("");
@@ -12,20 +10,13 @@ export default function LinkedInOptimizer() {
 
   const optimize = async () => {
     try {
-      const token = localStorage.getItem("token");
-
-      const res = await axios.post(
+      const res = await api.post(
         "/api/linkedin/optimize",
         {
           headline,
           about,
           skills,
           experience,
-        },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
         }
       );
 

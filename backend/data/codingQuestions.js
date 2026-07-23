@@ -5870,4 +5870,4 @@ id: 1485, title: "KMP Pattern Matching", difficulty: "Hard", topic: "String", co
 {id: 1500, title: "Advanced Trie Operations", difficulty: "Hard", topic: "Trie", companies: ["Amazon"], description: "Insert search delete prefix.", example: "operations", constraints: "1 <= ops <= 10^5"},
 ];
 console.log(codingQuestions.length);
-export default codingQuestions;
+module.exports = codingQuestions;

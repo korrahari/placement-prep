@@ -1,4 +1,4 @@
-import React from "react";
+import { API_BASE_URL } from "../../services/api";
 
 export default function RunSubmitButtons({
   code,
@@ -30,7 +30,7 @@ export default function RunSubmitButtons({
 
     try {
       const res = await fetch(
-        "http://localhost:4000/api/code/run",
+        `${API_BASE_URL}/api/code/run`,
         {
           method: "POST",
           headers: {

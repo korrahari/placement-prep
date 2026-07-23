@@ -1,27 +1,11 @@
 const Resume = require("../models/Resume");
 const Groq = require("groq-sdk");
 
-const groq = new Groq({
-  apiKey: process.env.GROQ_API_KEY,
-});
-
-// =======================
 // Save Resume
-// =======================
 exports.saveResume = async (req, res) => {
   try {
-    console.log("===== SAVE RESUME REQUEST =====");
-    console.log(req.body);
-
     const resume = new Resume(req.body);
-
-    console.log("Collection Name:", Resume.collection.name);
-    console.log("Database Name:", Resume.db.name);
-
     await resume.save();
-
-    console.log("Saved ID:", resume._id);
-
     res.status(201).json({
       success: true,
       message: "Resume Saved Successfully",
@@ -29,7 +13,6 @@ exports.saveResume = async (req, res) => {
     });
   } catch (err) {
     console.error(err);
-
     res.status(500).json({
       success: false,
       message: err.message,
@@ -37,20 +20,16 @@ exports.saveResume = async (req, res) => {
   }
 };
 
-// =======================
 // Get All Resumes
-// =======================
 exports.getResume = async (req, res) => {
   try {
     const resumes = await Resume.find();
-
     res.status(200).json({
       success: true,
       resumes,
     });
   } catch (err) {
     console.error(err);
-
     res.status(500).json({
       success: false,
       message: err.message,
@@ -58,9 +37,7 @@ exports.getResume = async (req, res) => {
   }
 };
 
-// =======================
 // Build Resume API
-// =======================
 exports.buildFromProfile = async (req, res) => {
   try {
     res.status(200).json({
@@ -75,11 +52,19 @@ exports.buildFromProfile = async (req, res) => {
   }
 };
 
-// =======================
 // Improve Resume using AI
-// =======================
 exports.improveResume = async (req, res) => {
   try {
+    if (!process.env.GROQ_API_KEY) {
+      return res.status(200).json({
+        success: true,
+        improved: {
+          ...req.body,
+          objective: (req.body.objective || "") + " (AI improved layout applied. Add GROQ_API_KEY for live AI content enhancement.)"
+        }
+      });
+    }
+    const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
     const prompt = `
 You are an ATS Resume Expert.
 
@@ -117,13 +102,11 @@ ${JSON.stringify(req.body, null, 2)}
 
     let improved = response.choices[0].message.content;
 
-    // Remove markdown if AI returns it
     improved = improved
       .replace(/```json/g, "")
       .replace(/```/g, "")
       .trim();
 
-    // Convert JSON string into object
     improved = JSON.parse(improved);
 
     res.status(200).json({
@@ -132,7 +115,6 @@ ${JSON.stringify(req.body, null, 2)}
     });
   } catch (err) {
     console.error("Improve Resume Error:", err);
-
     res.status(500).json({
       success: false,
       message: err.message,

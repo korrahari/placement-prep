@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../services/api";
 
 export default function Quiz() {
 
@@ -17,8 +17,8 @@ export default function Quiz() {
 
     try {
 
-      const res = await axios.get(
-        "http://localhost:4000/api/quiz/weekly?t=" +
+      const res = await api.get(
+        "/api/quiz/weekly?t=" +
         Date.now()
       );
 
@@ -45,8 +45,8 @@ export default function Quiz() {
 
     try {
 
-      await axios.post(
-        "http://localhost:4000/api/progress/quiz",
+      await api.post(
+        "/api/progress/quiz",
         {
           user: "123456789",
 

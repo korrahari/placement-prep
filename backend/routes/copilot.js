@@ -3,86 +3,30 @@ const express = require("express");
 const router = express.Router();
 const Groq = require("groq-sdk");
 
-const groq = new Groq({
-  apiKey: process.env.GROQ_API_KEY,
-});
-
 // Ask AI
 router.post("/", async (req, res) => {
   try {
     const { question, chatId } = req.body;
 
-    const chatCompletion =
-      await groq.chat.completions.create({
+    let aiAnswer = "";
+    if (!process.env.GROQ_API_KEY) {
+      aiAnswer = `Hello! 👋 I am Placement Copilot. (Note: Provide GROQ_API_KEY in environment variables to enable live AI responses.)\n\nFor "${question}", I recommend reviewing fundamental concepts in DSA, practice coding problems, and refine your resume metrics.`;
+    } else {
+      const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
+      const chatCompletion = await groq.chat.completions.create({
         model: "llama-3.3-70b-versatile",
-
         messages: [
           {
             role: "system",
-            content: `
-You are Placement Copilot.
-
-Answer ONLY placement and career related questions.
-
-Topics:
-- DSA
-- Programming
-- Web Development
-- DBMS
-- Operating Systems
-- Computer Networks
-- OOPS
-- SQL
-- Aptitude
-- Resume Building
-- ATS Optimization
-- HR Interviews
-- Technical Interviews
-- Mock Interviews
-- Company Preparation
-
-If the user says:
-hi
-hello
-hey
-who are you
-
-Reply:
-
-Hello! 👋
-
-I am Placement Copilot.
-
-I can help you with:
-• DSA
-• Programming
-• Aptitude
-• Resume Building
-• ATS Optimization
-• HR Interviews
-• Technical Interviews
-• Mock Interviews
-• Company Preparation
-
-Ask me any placement related question.
-
-If the user asks unrelated questions reply ONLY:
-
-I am a Placement Copilot and I only answer placement and career related questions.
-`,
+            content: `You are Placement Copilot. Answer placement and career related questions.`
           },
-          {
-            role: "user",
-            content: question,
-          },
+          { role: "user", content: question }
         ],
-
         temperature: 0.5,
         max_tokens: 1024,
       });
-
-    const aiAnswer =
-      chatCompletion.choices[0].message.content;
+      aiAnswer = chatCompletion.choices[0].message.content;
+    }
 
     let chat;
 

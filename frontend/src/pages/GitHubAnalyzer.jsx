@@ -1,7 +1,5 @@
 import React, { useState } from "react";
-import axios from "axios";
-
-axios.defaults.baseURL = "http://localhost:4000";
+import api from "../services/api";
 
 export default function GitHubAnalyzer() {
   const [username, setUsername] = useState("");
@@ -15,16 +13,9 @@ export default function GitHubAnalyzer() {
     }
 
     try {
-      const token = localStorage.getItem("token");
-
-      const res = await axios.post(
+      const res = await api.post(
         "/api/github/analyze",
-        { username },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
+        { username }
       );
 
       setProfile(res.data.profile);

@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import axios from "axios";
+import React, { useState, useEffect } from "react";
+import api from "../services/api";
 
 export default function MockInterview() {
 
@@ -23,8 +23,8 @@ export default function MockInterview() {
 
     try {
 
-      const res = await axios.get(
-        "http://localhost:4000/api/mock/generate?t=" +
+      const res = await api.get(
+        "/api/mock/generate?t=" +
         Date.now()
       );
 
@@ -107,8 +107,8 @@ export default function MockInterview() {
 
     setRecommendations(rec);
 
-    axios.post(
-      "http://localhost:4000/api/progress/interview",
+    api.post(
+      "/api/progress/interview",
       {
         user: "123456789",
         score: score * 10,

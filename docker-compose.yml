@@ -7,14 +7,31 @@ services:
     ports:
       - '4000:4000'
     environment:
+      - PORT=4000
       - MONGO_URI=mongodb://mongo:27017/placement
+      - JWT_SECRET=production_secret_key_placement_prep
+      - GROQ_API_KEY=${GROQ_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+    depends_on:
+      - mongo
+
   frontend:
     build:
       context: .
       dockerfile: Dockerfile.frontend
+      args:
+        - VITE_API_URL=http://localhost:4000
     ports:
-      - '5173:5173'
+      - '5173:80'
+    depends_on:
+      - backend
+
   mongo:
     image: mongo:6
     ports:
       - '27017:27017'
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:

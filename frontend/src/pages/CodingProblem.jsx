@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { API_BASE_URL } from "../services/api";
 import { Link, useParams } from "react-router-dom";
 import codingQuestions from "../data/codingQuestions";
 import Editor from "@monaco-editor/react";
@@ -56,7 +57,7 @@ const [canSubmit, setCanSubmit] = useState(false);
   try {
 
     const res = await fetch(
-      "http://localhost:4000/api/code/run",
+      `${API_BASE_URL}/api/code/run`,
       {
         method: "POST",
         headers: {

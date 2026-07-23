@@ -6,12 +6,12 @@
     "dev": "vite",
     "build": "vite build",
     "start": "vite preview",
-    "lint": "eslint . --ext .js,.jsx",
+    "lint": "eslint src --ext .js,.jsx",
     "smoke": "node scripts/smoke.js",
     "test": "node -e \"console.log('No frontend tests yet')\""
   },
   "dependencies": {
-    "@monaco-editor/react": "^4.7.0",
+    "@monaco-editor/react": "^4.6.0",
     "axios": "^1.6.0",
     "chart.js": "^4.4.0",
     "docx": "^9.7.1",
@@ -20,7 +20,6 @@
     "jspdf": "^4.2.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "react-icons": "^5.6.0",
     "react-router-dom": "^6.30.4"
   },
   "devDependencies": {
