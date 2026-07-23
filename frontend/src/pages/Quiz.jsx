@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import api from "../services/api";
+import { getUserItem, setUserItem } from "../utils/userStorage";
 
 const CATEGORIES = [
   {
@@ -8,8 +9,8 @@ const CATEGORIES = [
     icon: "🧮",
     color: "from-amber-500/20 to-orange-500/20 text-amber-400 border-amber-500/30",
     gradientBtn: "from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500",
-    description: "Quantitative aptitude, speed math, logical & analytical reasoning.",
-    badge: "High Priority",
+    description: "Quantitative math, speed calculations, ratios, logical & analytical reasoning.",
+    badge: "Math & Logic",
     questionCount: 20,
   },
   {
@@ -108,14 +109,31 @@ const CATEGORIES = [
     icon: "🎯",
     color: "from-violet-500/20 to-fuchsia-500/20 text-violet-300 border-violet-500/30",
     gradientBtn: "from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500",
-    description: "A random 20-question grand assessment across all technical topics.",
+    description: "A random 20-question grand assessment across all technical & math topics.",
     badge: "Grand Test",
     questionCount: 20,
   },
 ];
 
+const LEVELS = [
+  { id: "all", label: "All Levels", icon: "✨", desc: "Mixed questions" },
+  { id: "easy", label: "Easy", icon: "🟢", desc: "Foundational concepts" },
+  { id: "medium", label: "Medium", icon: "🟡", desc: "Intermediate application" },
+  { id: "hard", label: "Hard", icon: "🔴", desc: "Advanced & tricky problems" },
+];
+
+const getLevelBadgeClass = (levelStr) => {
+  const l = (levelStr || "").toLowerCase();
+  if (l.includes("easy")) return "bg-emerald-500/20 text-emerald-300 border-emerald-500/40";
+  if (l.includes("medium")) return "bg-amber-500/20 text-amber-300 border-amber-500/40";
+  if (l.includes("hard")) return "bg-red-500/20 text-red-300 border-red-500/40";
+  return "bg-indigo-500/20 text-indigo-300 border-indigo-500/40";
+};
+
 export default function Quiz() {
   const [selectedCategory, setSelectedCategory] = useState(null);
+  const [selectedLevel, setSelectedLevel] = useState("all");
+  const [cardLevels, setCardLevels] = useState({});
   const [quiz, setQuiz] = useState(null);
   const [current, setCurrent] = useState(0);
   const [userAnswers, setUserAnswers] = useState({});
@@ -139,12 +157,14 @@ export default function Quiz() {
     return () => clearInterval(interval);
   }, [isTimerRunning, finished]);
 
-  const loadQuizForCategory = async (categoryId) => {
+  const loadQuizForCategory = async (categoryId, level = selectedLevel) => {
     setIsLoading(true);
     setSelectedCategory(categoryId);
+    setSelectedLevel(level);
     try {
       const categoryQuery = categoryId && categoryId !== "all" ? `&category=${categoryId}` : "";
-      const res = await api.get(`/api/quiz/weekly?t=${Date.now()}${categoryQuery}`);
+      const levelQuery = level && level !== "all" ? `&level=${level}` : "";
+      const res = await api.get(`/api/quiz/weekly?t=${Date.now()}${categoryQuery}${levelQuery}`);
       setQuiz(res.data);
       setCurrent(0);
       setUserAnswers({});
@@ -159,6 +179,13 @@ export default function Quiz() {
     }
   };
 
+  const handleCardLevelSelect = (catId, levelId) => {
+    setCardLevels((prev) => ({
+      ...prev,
+      [catId]: levelId,
+    }));
+  };
+
   const handleSelectOption = (option) => {
     setUserAnswers((prev) => ({
       ...prev,
@@ -170,7 +197,12 @@ export default function Quiz() {
     if (!quiz || !quiz.questions) return 0;
     let score = 0;
     quiz.questions.forEach((item, idx) => {
-      if (userAnswers[idx] === item.answer) {
+      const userAns = userAnswers[idx];
+      if (
+        userAns &&
+        item.answer &&
+        userAns.trim().toLowerCase() === item.answer.trim().toLowerCase()
+      ) {
         score++;
       }
     });
@@ -211,13 +243,29 @@ export default function Quiz() {
     setIsSubmitting(true);
     setIsTimerRunning(false);
     const finalScore = calculateScore();
+    const percentScore = Math.round((finalScore / (totalQuestions || 1)) * 100);
+
+    const quizRecord = {
+      id: "quiz_" + Date.now(),
+      category: selectedCategory?.name || "Quiz",
+      level: selectedLevel?.name || "Standard",
+      score: percentScore,
+      correctCount: finalScore,
+      totalQuestions: totalQuestions,
+      date: new Date().toLocaleDateString()
+    };
+
+    const existingHistory = getUserItem("quiz_history", []);
+    setUserItem("quiz_history", [quizRecord, ...existingHistory]);
+
+    const existingScores = getUserItem("quizScores", []);
+    setUserItem("quizScores", [quizRecord, ...existingScores]);
 
     try {
       await api.post("/api/progress/quiz", {
-        user: "123456789",
-        score: Math.round((finalScore / (totalQuestions || 1)) * 100),
-        strengths: ["Java", "DSA"],
-        improvements: ["SQL", "Aptitude"],
+        score: percentScore,
+        strengths: ["Technical Concepts", "Problem Solving"],
+        improvements: ["Speed & Precision"],
         recommendations: [
           "Practice focused topic questions regularly",
           "Retake randomized quizzes to solidify weak spots",
@@ -232,7 +280,7 @@ export default function Quiz() {
     }
   };
 
-  // 1. Topic Hub Selection Screen (If no category chosen yet)
+  // 1. Topic Hub Selection Screen
   if (!selectedCategory) {
     const filteredCategories = CATEGORIES.filter(
       (c) =>
@@ -249,13 +297,13 @@ export default function Quiz() {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
             <div className="space-y-2">
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
-                <span>🎯 Select Your Assessment Topic</span>
+                <span>🎯 Technical & Math Quiz Hub</span>
               </div>
               <h1 className="text-3xl font-black text-white tracking-tight">
                 Placement Skill Quiz Hub
               </h1>
               <p className="text-slate-400 text-sm max-w-2xl">
-                Choose a specific domain like <strong className="text-slate-200">Aptitude</strong>, <strong className="text-slate-200">React.js</strong>, <strong className="text-slate-200">DSA</strong>, or <strong className="text-slate-200">SQL</strong>. Every attempt pulls a fresh randomized set of questions!
+                Choose any technical topic or math skill and test your mastery at your preferred level: <strong className="text-emerald-400">Easy</strong>, <strong className="text-amber-400">Medium</strong>, or <strong className="text-red-400">Hard</strong>!
               </p>
             </div>
 
@@ -273,54 +321,122 @@ export default function Quiz() {
               </div>
             </div>
           </div>
+
+          {/* Global Difficulty Level Filter Selector */}
+          <div className="mt-8 pt-6 border-t border-slate-700/60 relative z-10">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
+                <span>📊 Select Global Level Filter:</span>
+              </span>
+              <span className="text-xs text-slate-400">
+                Sets default difficulty for all topic quizzes
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {LEVELS.map((lvl) => {
+                const isSelected = selectedLevel === lvl.id;
+                return (
+                  <button
+                    key={lvl.id}
+                    onClick={() => setSelectedLevel(lvl.id)}
+                    className={`p-3 rounded-xl border transition-all flex items-center gap-3 text-left ${
+                      isSelected
+                        ? "bg-indigo-600/30 border-indigo-500 text-white shadow-lg shadow-indigo-600/20 ring-2 ring-indigo-500/40"
+                        : "bg-slate-900/70 border-slate-700/80 text-slate-300 hover:bg-slate-800/80 hover:border-slate-600"
+                    }`}
+                  >
+                    <span className="text-lg">{lvl.icon}</span>
+                    <div>
+                      <div className="text-xs font-bold">{lvl.label}</div>
+                      <div className="text-[10px] text-slate-400 leading-tight">{lvl.desc}</div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
 
         {/* Category Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredCategories.map((cat) => (
-            <div
-              key={cat.id}
-              className="bg-slate-800/80 border border-slate-700/70 hover:border-slate-600 rounded-2xl p-6 shadow-xl backdrop-blur-md transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group"
-            >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <div
-                    className={`w-12 h-12 rounded-xl bg-gradient-to-br ${cat.color} border flex items-center justify-center text-2xl shadow-inner`}
-                  >
-                    {cat.icon}
+          {filteredCategories.map((cat) => {
+            const activeCardLevel = cardLevels[cat.id] || selectedLevel;
+
+            return (
+              <div
+                key={cat.id}
+                className="bg-slate-800/80 border border-slate-700/70 hover:border-slate-600 rounded-2xl p-6 shadow-xl backdrop-blur-md transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <div
+                      className={`w-12 h-12 rounded-xl bg-gradient-to-br ${cat.color} border flex items-center justify-center text-2xl shadow-inner`}
+                    >
+                      {cat.icon}
+                    </div>
+                    <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-900/90 border border-slate-700 text-slate-300">
+                      {cat.badge}
+                    </span>
                   </div>
-                  <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-900/90 border border-slate-700 text-slate-300">
-                    {cat.badge}
+
+                  <div>
+                    <h3 className="text-lg font-extrabold text-slate-100 group-hover:text-indigo-300 transition-colors">
+                      {cat.name}
+                    </h3>
+                    <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+                      {cat.description}
+                    </p>
+                  </div>
+
+                  {/* Level Pill Selector Bar on Each Card */}
+                  <div className="pt-2">
+                    <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-2">
+                      Difficulty Level:
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      {LEVELS.map((lvl) => {
+                        const isSelected = activeCardLevel === lvl.id;
+                        return (
+                          <button
+                            key={lvl.id}
+                            type="button"
+                            onClick={() => handleCardLevelSelect(cat.id, lvl.id)}
+                            className={`flex-1 py-1.5 rounded-lg text-[11px] font-bold border transition-all flex items-center justify-center gap-1 ${
+                              isSelected
+                                ? "bg-indigo-600 border-indigo-400 text-white shadow-sm"
+                                : "bg-slate-900/80 border-slate-700/70 text-slate-400 hover:text-slate-200 hover:border-slate-600"
+                            }`}
+                          >
+                            <span>{lvl.icon}</span>
+                            <span className="hidden sm:inline">{lvl.label.replace("Level", "").trim()}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-5 mt-4 border-t border-slate-700/50 flex items-center justify-between">
+                  <span className="text-xs font-semibold text-slate-400 flex items-center gap-1">
+                    <span>📝 {cat.questionCount} Questions</span>
+                    <span className="text-slate-600">•</span>
+                    <span className={`px-2 py-0.5 rounded-full border text-[10px] font-bold ${getLevelBadgeClass(activeCardLevel)}`}>
+                      {activeCardLevel.toUpperCase()}
+                    </span>
                   </span>
-                </div>
 
-                <div>
-                  <h3 className="text-lg font-extrabold text-slate-100 group-hover:text-indigo-300 transition-colors">
-                    {cat.name}
-                  </h3>
-                  <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-                    {cat.description}
-                  </p>
+                  <button
+                    onClick={() => loadQuizForCategory(cat.id, activeCardLevel)}
+                    className={`px-4 py-2 rounded-xl bg-gradient-to-r ${cat.gradientBtn} text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5 active:scale-95`}
+                  >
+                    <span>Start Quiz</span>
+                    <span>→</span>
+                  </button>
                 </div>
               </div>
-
-              <div className="pt-6 mt-4 border-t border-slate-700/50 flex items-center justify-between">
-                <span className="text-xs font-semibold text-slate-400 flex items-center gap-1">
-                  <span>📝 {cat.questionCount} Questions</span>
-                  <span className="text-slate-600">•</span>
-                  <span className="text-indigo-400">Randomized</span>
-                </span>
-
-                <button
-                  onClick={() => loadQuizForCategory(cat.id)}
-                  className={`px-4 py-2 rounded-xl bg-gradient-to-r ${cat.gradientBtn} text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5 active:scale-95`}
-                >
-                  <span>Start Quiz</span>
-                  <span>→</span>
-                </button>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     );
@@ -335,7 +451,8 @@ export default function Quiz() {
           <span className="absolute text-xl">🧠</span>
         </div>
         <p className="text-slate-400 font-medium animate-pulse text-sm">
-          Generating fresh randomized questions for <span className="text-indigo-400 font-bold">{selectedCategory.toUpperCase()}</span>...
+          Generating <span className="text-indigo-400 font-bold">{selectedLevel.toUpperCase()}</span> questions for{" "}
+          <span className="text-indigo-400 font-bold">{selectedCategory.toUpperCase()}</span>...
         </p>
       </div>
     );
@@ -347,6 +464,7 @@ export default function Quiz() {
     const percentage = Math.round((finalScore / (totalQuestions || 1)) * 100);
     const isPassed = percentage >= 60;
     const currentCatInfo = CATEGORIES.find((c) => c.id === selectedCategory) || { name: quiz.category || "Placement Quiz" };
+    const levelLabel = quiz.level || selectedLevel;
 
     return (
       <div className="max-w-5xl mx-auto space-y-8 py-4 animate-fade-in">
@@ -356,15 +474,19 @@ export default function Quiz() {
 
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 relative z-10">
             <div className="space-y-2 text-center md:text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                 <span className="w-2 h-2 rounded-full bg-indigo-400 animate-ping"></span>
                 Completed Assessment
+                <span className="text-slate-400">•</span>
+                <span className={`px-2 py-0.5 rounded-full border text-[10px] font-bold uppercase ${getLevelBadgeClass(levelLabel)}`}>
+                  {levelLabel}
+                </span>
               </div>
               <h1 className="text-3xl font-extrabold text-white tracking-tight">
                 {currentCatInfo.name} Quiz
               </h1>
               <p className="text-slate-400 text-sm max-w-xl">
-                Assessment completed! Review your performance overview, key metrics, and answer breakdown below.
+                Assessment completed! Review your performance overview, key metrics, and option breakdown below.
               </p>
             </div>
 
@@ -409,7 +531,18 @@ export default function Quiz() {
         </div>
 
         {/* Detailed Key Metrics Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <div className="bg-slate-800/60 border border-slate-700/70 rounded-2xl p-6 shadow-lg flex items-center gap-4">
+            <div className="w-12 h-12 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xl font-bold border border-indigo-500/30">
+              📊
+            </div>
+            <div>
+              <p className="text-xs text-slate-400 font-medium">Difficulty Level</p>
+              <p className="text-lg font-bold text-slate-100 capitalize">{levelLabel}</p>
+              <p className="text-[11px] text-slate-500">Selected Level</p>
+            </div>
+          </div>
+
           <div className="bg-slate-800/60 border border-slate-700/70 rounded-2xl p-6 shadow-lg flex items-center gap-4">
             <div className="w-12 h-12 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xl font-bold border border-indigo-500/30">
               ⏱️
@@ -437,11 +570,11 @@ export default function Quiz() {
               🏆
             </div>
             <div>
-              <p className="text-xs text-slate-400 font-medium">Domain Proficiency</p>
-              <p className="text-xl font-bold text-slate-100">
+              <p className="text-xs text-slate-400 font-medium">Domain Mastery</p>
+              <p className="text-lg font-bold text-slate-100">
                 {percentage >= 80 ? "Expert 🌟" : percentage >= 60 ? "Proficient 👍" : "Developing 📈"}
               </p>
-              <p className="text-[11px] text-slate-500">Topic Cutoff benchmark</p>
+              <p className="text-[11px] text-slate-500">Placement Benchmark</p>
             </div>
           </div>
         </div>
@@ -452,7 +585,7 @@ export default function Quiz() {
             onClick={() => setSelectedCategory(null)}
             className="px-5 py-2.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-sm transition-all flex items-center gap-2"
           >
-            <span>← Choose Different Topic</span>
+            <span>← Choose Different Topic / Level</span>
           </button>
 
           <div className="flex items-center gap-3">
@@ -460,47 +593,56 @@ export default function Quiz() {
               onClick={() => setShowReview(!showReview)}
               className="px-5 py-2.5 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-sm transition-all flex items-center gap-2"
             >
-              <span>{showReview ? "🙈 Hide Answers" : "🔍 Review Answers"}</span>
+              <span>{showReview ? "🙈 Hide Answer Breakdown" : "🔍 Review Entered Options"}</span>
             </button>
 
             <button
-              onClick={() => loadQuizForCategory(selectedCategory)}
+              onClick={() => loadQuizForCategory(selectedCategory, selectedLevel)}
               className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-semibold text-sm shadow-lg shadow-indigo-600/30 transition-all flex items-center gap-2"
             >
-              <span>🔄 Retake with Fresh Questions</span>
+              <span>🔄 Retake {selectedLevel.toUpperCase()} Quiz</span>
             </button>
           </div>
         </div>
 
-        {/* Detailed Question Review Section */}
+        {/* Detailed Question Review Section with Full Option Breakdown */}
         {showReview && (
           <div className="space-y-4 pt-6 border-t border-slate-800 animate-fade-in">
             <h3 className="text-xl font-bold text-slate-100 flex items-center gap-2">
-              <span>Detailed Answer Breakdown</span>
+              <span>Detailed Option & Answer Breakdown</span>
             </h3>
             <div className="space-y-4">
               {questions.map((item, idx) => {
                 const userAns = userAnswers[idx];
-                const isCorrect = userAns === item.answer;
+                const isCorrect =
+                  userAns &&
+                  item.answer &&
+                  userAns.trim().toLowerCase() === item.answer.trim().toLowerCase();
+                const itemDiff = item.difficulty || "Medium";
 
                 return (
                   <div
                     key={idx}
-                    className={`p-5 rounded-2xl border ${
+                    className={`p-6 rounded-2xl border ${
                       isCorrect
                         ? "bg-slate-800/40 border-emerald-500/40"
                         : "bg-slate-800/40 border-red-500/40"
                     }`}
                   >
-                    <div className="flex items-start justify-between gap-4">
+                    <div className="flex items-start justify-between gap-4 mb-4">
                       <div className="space-y-1">
-                        <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-                          Question {idx + 1}
-                        </span>
-                        <p className="text-slate-100 font-medium text-base">{item.question}</p>
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+                            Question {idx + 1}
+                          </span>
+                          <span className={`px-2.5 py-0.5 rounded-full border text-[10px] font-bold ${getLevelBadgeClass(itemDiff)}`}>
+                            {itemDiff}
+                          </span>
+                        </div>
+                        <p className="text-slate-100 font-medium text-base leading-snug">{item.question}</p>
                       </div>
                       <span
-                        className={`px-3 py-1 rounded-full text-xs font-bold ${
+                        className={`px-3 py-1 rounded-full text-xs font-bold shrink-0 ${
                           isCorrect
                             ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
                             : "bg-red-500/20 text-red-400 border border-red-500/30"
@@ -510,17 +652,55 @@ export default function Quiz() {
                       </span>
                     </div>
 
-                    <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                      <div className="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800">
-                        <span className="text-slate-400 block mb-1">Your Answer:</span>
-                        <span className={isCorrect ? "text-emerald-400 font-semibold" : "text-red-400 font-semibold"}>
-                          {userAns || "Not Answered"}
-                        </span>
-                      </div>
-                      <div className="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800">
-                        <span className="text-slate-400 block mb-1">Correct Answer:</span>
-                        <span className="text-emerald-400 font-semibold">{item.answer}</span>
-                      </div>
+                    {/* All Options rendering with user choice and correct choice highlights */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                      {item.options &&
+                        item.options.map((opt, oIdx) => {
+                          const letter = String.fromCharCode(65 + oIdx);
+                          const isOptionCorrect =
+                            opt.trim().toLowerCase() === item.answer.trim().toLowerCase();
+                          const isUserSelected =
+                            userAns && opt.trim().toLowerCase() === userAns.trim().toLowerCase();
+
+                          let optionStyle = "bg-slate-900/60 border-slate-800 text-slate-300";
+                          let badgeText = null;
+
+                          if (isUserSelected && isOptionCorrect) {
+                            optionStyle = "bg-emerald-950/80 border-emerald-500 text-emerald-200 ring-1 ring-emerald-500/40";
+                            badgeText = "✓ Your Answer (Correct)";
+                          } else if (isUserSelected && !isOptionCorrect) {
+                            optionStyle = "bg-red-950/80 border-red-500 text-red-200 ring-1 ring-red-500/40";
+                            badgeText = "✗ Your Answer (Incorrect)";
+                          } else if (isOptionCorrect) {
+                            optionStyle = "bg-emerald-950/50 border-emerald-600/70 text-emerald-300";
+                            badgeText = "✓ Correct Answer";
+                          }
+
+                          return (
+                            <div
+                              key={oIdx}
+                              className={`p-3 rounded-xl border flex items-center justify-between transition-all ${optionStyle}`}
+                            >
+                              <div className="flex items-center gap-2.5">
+                                <span className="w-6 h-6 rounded-lg bg-slate-800/80 flex items-center justify-center font-bold text-[11px]">
+                                  {letter}
+                                </span>
+                                <span className="font-medium text-xs">{opt}</span>
+                              </div>
+                              {badgeText && (
+                                <span
+                                  className={`px-2 py-0.5 rounded-md text-[10px] font-bold ${
+                                    isOptionCorrect
+                                      ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
+                                      : "bg-red-500/20 text-red-300 border border-red-500/30"
+                                  }`}
+                                >
+                                  {badgeText}
+                                </span>
+                              )}
+                            </div>
+                          );
+                        })}
                     </div>
                   </div>
                 );
@@ -534,6 +714,7 @@ export default function Quiz() {
 
   // 4. Active Quiz View
   const currentCatObj = CATEGORIES.find((c) => c.id === selectedCategory) || { name: quiz?.category || "Placement Quiz" };
+  const levelLabel = quiz?.level || selectedLevel;
 
   return (
     <div className="max-w-4xl mx-auto space-y-6 py-2">
@@ -554,9 +735,12 @@ export default function Quiz() {
                 <h1 className="text-2xl font-extrabold text-white tracking-tight">
                   {currentCatObj.name}
                 </h1>
+                <span className={`px-2.5 py-0.5 rounded-full border text-xs font-bold ${getLevelBadgeClass(levelLabel)}`}>
+                  {levelLabel}
+                </span>
               </div>
               <p className="text-slate-400 text-xs mt-0.5">
-                Randomized practice set • {totalQuestions} questions
+                Randomized {levelLabel} set • {totalQuestions} questions
               </p>
             </div>
           </div>
@@ -594,11 +778,16 @@ export default function Quiz() {
       <div className="bg-slate-800/90 border border-slate-700/80 rounded-2xl p-6 sm:p-8 shadow-2xl backdrop-blur-md relative overflow-hidden">
         {/* Question Header */}
         <div className="flex items-center justify-between mb-6">
-          <span className="px-3.5 py-1 rounded-full text-xs font-extrabold bg-indigo-600/20 text-indigo-300 border border-indigo-500/30">
-            Question #{current + 1}
-          </span>
-          <span className="text-xs text-slate-400 font-medium">
-            Single Choice • Randomized
+          <div className="flex items-center gap-2">
+            <span className="px-3.5 py-1 rounded-full text-xs font-extrabold bg-indigo-600/20 text-indigo-300 border border-indigo-500/30">
+              Question #{current + 1}
+            </span>
+            <span className={`px-2.5 py-0.5 rounded-full border text-[11px] font-bold ${getLevelBadgeClass(q.difficulty || levelLabel)}`}>
+              {q.difficulty || levelLabel}
+            </span>
+          </div>
+          <span className="text-xs text-indigo-300 font-medium flex items-center gap-1 bg-indigo-950/60 border border-indigo-800/40 px-2.5 py-0.5 rounded-full">
+            <span>📈 Progressive Ramp (Q1 → Q20)</span>
           </span>
         </div>
 

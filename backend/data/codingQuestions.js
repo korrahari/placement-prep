@@ -1,101 +1,101 @@
 const codingQuestions = [
   {
-  id: 1, title: "Two Sum", difficulty: "Easy", topic: "Array", companies: ["Amazon", "Google"], description: "Find two numbers whose sum equals target.", example: "nums=[2,7,11,15], target=9 → [0,1]", constraints: "2 <= n <= 10^4"
+  id: 1, title: "Two Sum", difficulty: "Easy", topic: "Array", companies: ["Amazon", "Google"], description: "Find two numbers whose sum equals target.", example: "nums=[2,7,11,15], target=9 → [0,1]", constraints: "2 <= n <= 10^4", sampleInput: "[2,7,11,15]\n9", expectedOutput: "[0,1]", hint: "Use a hash map to store previously seen numbers and their indices.", solution: "Loop through array, check if target - num exists in hash map."
 },
 
 {
-  id: 2, title: "Reverse String", difficulty: "Easy", topic: "String", companies: ["Microsoft"], description: "Reverse a string.", example: "hello → olleh", constraints: "1 <= n <= 10^5"
+  id: 2, title: "Reverse String", difficulty: "Easy", topic: "String", companies: ["Microsoft"], description: "Reverse a string.", example: "hello → olleh", constraints: "1 <= n <= 10^5", sampleInput: "hello", expectedOutput: "olleh", hint: "Use two pointers from start and end of string.", solution: "Swap characters at left and right pointers moving inward."
 },
 
 {
-  id: 3, title: "Valid Parentheses", difficulty: "Easy", topic: "Stack", companies: ["Amazon"], description: "Check valid brackets.", example: "()[]{} → true", constraints: "1 <= n <= 10^4"
+  id: 3, title: "Valid Parentheses", difficulty: "Easy", topic: "Stack", companies: ["Amazon"], description: "Check valid brackets.", example: "()[]{} → true", constraints: "1 <= n <= 10^4", sampleInput: "()[]{}", expectedOutput: "true", hint: "Use a stack to keep track of open brackets.", solution: "Push open brackets, pop and match when encountering closing brackets."
 },
 
 {
-  id: 4, title: "Binary Search", difficulty: "Easy", topic: "Binary Search", companies: ["Google"], description: "Find target in sorted array.", example: "[1,2,3,4,5], target=4 → 3", constraints: "1 <= n <= 10^4"
+  id: 4, title: "Binary Search", difficulty: "Easy", topic: "Binary Search", companies: ["Google"], description: "Find target in sorted array.", example: "[1,2,3,4,5], target=4 → 3", constraints: "1 <= n <= 10^4", sampleInput: "[1,2,3,4,5]\n4", expectedOutput: "3", hint: "Compare target with mid element of sorted array.", solution: "Binary search divides search interval in half each step."
 },
 
 {
-  id: 5, title: "Merge Intervals", difficulty: "Medium", topic: "Array", companies: ["Adobe"], description: "Merge overlapping intervals.", example: "[[1,3],[2,6]] → [[1,6]]", constraints: "1 <= n <= 10^4"
+  id: 5, title: "Merge Intervals", difficulty: "Medium", topic: "Array", companies: ["Adobe"], description: "Merge overlapping intervals.", example: "[[1,3],[2,6]] → [[1,6]]", constraints: "1 <= n <= 10^4", sampleInput: "[[1,3],[2,6]]", expectedOutput: "[[1,6]]", hint: "Sort intervals by start time and merge overlapping ones.", solution: "Iterate intervals, if current.start <= prev.end, merge."
 },
 
 {
-  id: 6, title: "Longest Substring Without Repeating Characters", difficulty: "Medium", topic: "String", companies: ["Amazon", "Microsoft"], description: "Longest substring without duplicates.", example: "\"abcabcbb\" → 3", constraints: "0 <= n <= 5*10^4"
+  id: 6, title: "Longest Substring Without Repeating Characters", difficulty: "Medium", topic: "String", companies: ["Amazon", "Microsoft"], description: "Longest substring without duplicates.", example: "\"abcabcbb\" → 3", constraints: "0 <= n <= 5*10^4", sampleInput: "\"abcabcbb\"", expectedOutput: "3", hint: "Use sliding window with set/map of characters.", solution: "Expand right pointer, contract left pointer when duplicate seen."
 },
 
 {
-  id: 7, title: "LRU Cache", difficulty: "Hard", topic: "Design", companies: ["Google", "Meta"], description: "Implement LRU Cache.", example: "LRUCache(2)", constraints: "1 <= capacity <= 3000"
+  id: 7, title: "LRU Cache", difficulty: "Hard", topic: "Design", companies: ["Google", "Meta"], description: "Implement LRU Cache.", example: "LRUCache(2)", constraints: "1 <= capacity <= 3000", sampleInput: "LRUCache(2)", expectedOutput: "LRUCache initialized", hint: "Use HashMap + Doubly Linked List.", solution: "Doubly Linked List enables O(1) removal and insertion."
 },
 
 {
-  id: 8, title: "Median of Two Sorted Arrays", difficulty: "Hard", topic: "Array", companies: ["Amazon", "Adobe"], description: "Find median of two arrays.", example: "[1,3],[2] → 2", constraints: "1 <= m+n <= 2000"
+  id: 8, title: "Median of Two Sorted Arrays", difficulty: "Hard", topic: "Array", companies: ["Amazon", "Adobe"], description: "Find median of two arrays.", example: "[1,3],[2] → 2", constraints: "1 <= m+n <= 2000", sampleInput: "[1,3]\n[2]", expectedOutput: "2.0", hint: "Use binary search on smaller array.", solution: "Partition both arrays into equal left and right halves."
 },
 
 {
-  id: 9, title: "Best Time to Buy and Sell Stock", difficulty: "Easy", topic: "Array", companies: ["Amazon", "Microsoft"], description: "Find maximum profit.", example: "[7,1,5,3,6,4] → 5", constraints: "1 <= n <= 10^5"
+  id: 9, title: "Best Time to Buy and Sell Stock", difficulty: "Easy", topic: "Array", companies: ["Amazon", "Microsoft"], description: "Find maximum profit.", example: "[7,1,5,3,6,4] → 5", constraints: "1 <= n <= 10^5", sampleInput: "[7,1,5,3,6,4]", expectedOutput: "5", hint: "Track minimum price seen so far.", solution: "Profit = max(profit, price - min_price)."
 },
 
 {
-  id: 10, title: "Contains Duplicate", difficulty: "Easy", topic: "Array", companies: ["Google"], description: "Check duplicates.", example: "[1,2,3,1] → true", constraints: "1 <= n <= 10^5"
+  id: 10, title: "Contains Duplicate", difficulty: "Easy", topic: "Array", companies: ["Google"], description: "Check duplicates.", example: "[1,2,3,1] → true", constraints: "1 <= n <= 10^5", sampleInput: "[1,2,3,1]", expectedOutput: "true", hint: "Use a Hash Set to track seen numbers.", solution: "Return true if number is already in Hash Set."
 },
 
 {
-  id: 11, title: "Maximum Subarray", difficulty: "Medium", topic: "Array", companies: ["Amazon"], description: "Maximum contiguous subarray sum.", example: "[-2,1,-3,4,-1,2,1,-5,4]", constraints: "1 <= n <= 10^5"
+  id: 11, title: "Maximum Subarray", difficulty: "Medium", topic: "Array", companies: ["Amazon"], description: "Maximum contiguous subarray sum.", example: "[-2,1,-3,4,-1,2,1,-5,4]", constraints: "1 <= n <= 10^5", sampleInput: "[-2,1,-3,4,-1,2,1,-5,4]", expectedOutput: "6", hint: "Use Kadane's Algorithm.", solution: "curr_sum = max(num, curr_sum + num); max_sum = max(max_sum, curr_sum)."
 },
 
 {
-  id: 12, title: "Move Zeroes", difficulty: "Easy", topic: "Array", companies: ["Meta"], description: "Move zeros to end.", example: "[0,1,0,3,12]", constraints: "1 <= n <= 10^4"
+  id: 12, title: "Move Zeroes", difficulty: "Easy", topic: "Array", companies: ["Meta"], description: "Move zeros to end.", example: "[0,1,0,3,12]", constraints: "1 <= n <= 10^4", sampleInput: "[0,1,0,3,12]", expectedOutput: "[1,3,12,0,0]", hint: "Use two pointers: non-zero write index and scan index.", solution: "Swap non-zero elements to front."
 },
 
 {
-  id: 13, title: "Valid Anagram", difficulty: "Easy", topic: "String", companies: ["Google"], description: "Check anagrams.", example: "anagram,nagaram", constraints: "1 <= n <= 5*10^4"
+  id: 13, title: "Valid Anagram", difficulty: "Easy", topic: "String", companies: ["Google"], description: "Check anagrams.", example: "anagram,nagaram", constraints: "1 <= n <= 5*10^4", sampleInput: "anagram\nnagaram", expectedOutput: "true", hint: "Count character frequencies.", solution: "Compare character count arrays or hash maps."
 },
 
 {
-  id: 14, title: "Palindrome Number", difficulty: "Easy", topic: "Math", companies: ["Microsoft"], description: "Check palindrome integer.", example: "121 → true", constraints: "-2^31 <= x <= 2^31-1"
+  id: 14, title: "Palindrome Number", difficulty: "Easy", topic: "Math", companies: ["Microsoft"], description: "Check palindrome integer.", example: "121 → true", constraints: "-2^31 <= x <= 2^31-1", sampleInput: "121", expectedOutput: "true", hint: "Revert half of the integer number.", solution: "Compare reversed right half with left half."
 },
 
 {
-  id: 15, title: "Climbing Stairs", difficulty: "Easy", topic: "DP", companies: ["Amazon"], description: "Count ways to climb stairs.", example: "3 → 3", constraints: "1 <= n <= 45"
+  id: 15, title: "Climbing Stairs", difficulty: "Easy", topic: "DP", companies: ["Amazon"], description: "Count ways to climb stairs.", example: "3 → 3", constraints: "1 <= n <= 45", sampleInput: "3", expectedOutput: "3", hint: "dp[i] = dp[i-1] + dp[i-2]", solution: "Fibonacci sequence variation."
 },
 
 {
-  id: 16, title: "House Robber", difficulty: "Medium", topic: "DP", companies: ["Google"], description: "Maximum money without adjacent robbery.", example: "[1,2,3,1]", constraints: "1 <= n <= 100"
+  id: 16, title: "House Robber", difficulty: "Medium", topic: "DP", companies: ["Google"], description: "Maximum money without adjacent robbery.", example: "[1,2,3,1]", constraints: "1 <= n <= 100", sampleInput: "[1,2,3,1]", expectedOutput: "4", hint: "dp[i] = max(dp[i-1], dp[i-2] + val)", solution: "Track max money robbed so far."
 },
 
 {
-  id: 17, title: "3Sum", difficulty: "Medium", topic: "Two Pointers", companies: ["Amazon"], description: "Find triplets summing to zero.", example: "[-1,0,1,2,-1,-4]", constraints: "1 <= n <= 3000"
+  id: 17, title: "3Sum", difficulty: "Medium", topic: "Two Pointers", companies: ["Amazon"], description: "Find triplets summing to zero.", example: "[-1,0,1,2,-1,-4]", constraints: "1 <= n <= 3000", sampleInput: "[-1,0,1,2,-1,-4]", expectedOutput: "[[-1,-1,2],[-1,0,1]]", hint: "Sort array and use two pointers for remaining pair.", solution: "Fix one element i, find two sum zero for rest."
 },
 
 {
-  id: 18, title: "Container With Most Water", difficulty: "Medium", topic: "Two Pointers", companies: ["Meta"], description: "Maximum water area.", example: "[1,8,6,2,5,4,8,3,7]", constraints: "2 <= n <= 10^5"
+  id: 18, title: "Container With Most Water", difficulty: "Medium", topic: "Two Pointers", companies: ["Meta"], description: "Maximum water area.", example: "[1,8,6,2,5,4,8,3,7]", constraints: "2 <= n <= 10^5", sampleInput: "[1,8,6,2,5,4,8,3,7]", expectedOutput: "49", hint: "Two pointers at start and end, move shorter line inward.", solution: "Area = min(height[left], height[right]) * (right - left)."
 },
 
 {
-  id: 19, title: "Top K Frequent Elements", difficulty: "Medium", topic: "Heap", companies: ["Google"], description: "Return k frequent elements.", example: "[1,1,1,2,2,3]", constraints: "1 <= n <= 10^5"
+  id: 19, title: "Top K Frequent Elements", difficulty: "Medium", topic: "Heap", companies: ["Google"], description: "Return k frequent elements.", example: "[1,1,1,2,2,3]", constraints: "1 <= n <= 10^5", sampleInput: "[1,1,1,2,2,3]\n2", expectedOutput: "[1,2]", hint: "Use Hash Map for frequencies and Min-Heap.", solution: "Keep top K frequent elements in Min-Heap."
 },
 
 {
-  id: 20, title: "Coin Change", difficulty: "Medium", topic: "DP", companies: ["Amazon"], description: "Minimum coins to make amount.", example: "[1,2,5],11", constraints: "1 <= amount <= 10^4"
+  id: 20, title: "Coin Change", difficulty: "Medium", topic: "DP", companies: ["Amazon"], description: "Minimum coins to make amount.", example: "[1,2,5],11", constraints: "1 <= amount <= 10^4", sampleInput: "[1,2,5]\n11", expectedOutput: "3", hint: "dp[i] = min coins to make amount i", solution: "Bottom-up dynamic programming."
 },
 {
-  id: 21, title: "Product of Array Except Self", difficulty: "Medium", topic: "Array", companies: ["Amazon"], description: "Return product except self.", example: "[1,2,3,4] → [24,12,8,6]", constraints: "2 <= n <= 10^5"
-},
-
-{
-  id: 22, title: "Find Minimum in Rotated Sorted Array", difficulty: "Medium", topic: "Binary Search", companies: ["Google"], description: "Find minimum element.", example: "[3,4,5,1,2] → 1", constraints: "1 <= n <= 5000"
+  id: 21, title: "Product of Array Except Self", difficulty: "Medium", topic: "Array", companies: ["Amazon"], description: "Return product except self.", example: "[1,2,3,4] → [24,12,8,6]", constraints: "2 <= n <= 10^5", sampleInput: "[1,2,3,4]", expectedOutput: "[24,12,8,6]", hint: "Compute prefix products and suffix products.", solution: "out[i] = prefix[i-1] * suffix[i+1]."
 },
 
 {
-  id: 23, title: "Search in Rotated Sorted Array", difficulty: "Medium", topic: "Binary Search", companies: ["Amazon"], description: "Search target in rotated array.", example: "[4,5,6,7,0,1,2],0 → 4", constraints: "1 <= n <= 5000"
+  id: 22, title: "Find Minimum in Rotated Sorted Array", difficulty: "Medium", topic: "Binary Search", companies: ["Google"], description: "Find minimum element.", example: "[3,4,5,1,2] → 1", constraints: "1 <= n <= 5000", sampleInput: "[3,4,5,1,2]", expectedOutput: "1", hint: "Binary search comparing mid with right element.", solution: "If mid > right, min is in right half."
 },
 
 {
-  id: 24, title: "Longest Consecutive Sequence", difficulty: "Medium", topic: "Array", companies: ["Meta"], description: "Find longest consecutive sequence.", example: "[100,4,200,1,3,2] → 4", constraints: "0 <= n <= 10^5"
+  id: 23, title: "Search in Rotated Sorted Array", difficulty: "Medium", topic: "Binary Search", companies: ["Amazon"], description: "Search target in rotated array.", example: "[4,5,6,7,0,1,2],0 → 4", constraints: "1 <= n <= 5000", sampleInput: "[4,5,6,7,0,1,2]\n0", expectedOutput: "4", hint: "One half of rotated sorted array is always sorted.", solution: "Determine which half is sorted and check if target lies in range."
 },
 
 {
-  id: 25, title: "Group Anagrams", difficulty: "Medium", topic: "String", companies: ["Google"], description: "Group anagrams together.", example: "[eat,tea,tan] → groups", constraints: "1 <= n <= 10^4"
+  id: 24, title: "Longest Consecutive Sequence", difficulty: "Medium", topic: "Array", companies: ["Meta"], description: "Find longest consecutive sequence.", example: "[100,4,200,1,3,2] → 4", constraints: "0 <= n <= 10^5", sampleInput: "[100,4,200,1,3,2]", expectedOutput: "4", hint: "Store elements in Set. Start sequence only if num-1 not in set.", solution: "Count consecutive numbers in O(N)."
+},
+
+{
+  id: 25, title: "Group Anagrams", difficulty: "Medium", topic: "String", companies: ["Google"], description: "Group anagrams together.", example: "[eat,tea,tan] → groups", constraints: "1 <= n <= 10^4", sampleInput: "[\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]", expectedOutput: "[[\"bat\"],[\"nat\",\"ate\"],[\"tan\",\"tea\",\"eat\"]]", hint: "Use sorted string as Hash Map key.", solution: "Group strings having identical sorted character keys."
 },
 
 {
@@ -119,23 +119,23 @@ const codingQuestions = [
 },
 
 {
-  id: 31, title: "Linked List Cycle", difficulty: "Easy", topic: "Linked List", companies: ["Amazon"], description: "Detect linked list cycle.", example: "Cycle exists → true", constraints: "0 <= n <= 10^4"
+  id: 31, title: "Linked List Cycle", difficulty: "Easy", topic: "Linked List", companies: ["Amazon", "Meta", "Google"], description: "Given head, the head of a linked list, determine if the linked list has a cycle in it. There is a cycle in a linked list if there is some node in the list that can be reached again by continuously following the next pointer.", example: "Input: head = [3,2,0,-4], pos = 1\nOutput: true\nExplanation: There is a cycle in the linked list, where the tail connects to the 1st node (0-indexed).", constraints: "0 <= Number of nodes <= 10^4\n-10^5 <= Node.val <= 10^5", sampleInput: "3 2 0 -4", expectedOutput: "true", hint: "Use Floyd's Cycle Finding Algorithm with two pointers (slow moving 1 step, fast moving 2 steps).", solution: "Maintain two pointers: slow and fast. If fast or fast.next becomes null, there is no cycle (return false). If slow and fast meet, a cycle exists (return true)."
 },
 
 {
-  id: 32, title: "Reverse Linked List", difficulty: "Easy", topic: "Linked List", companies: ["Microsoft"], description: "Reverse linked list.", example: "1→2→3 → 3→2→1", constraints: "0 <= n <= 5000"
+  id: 32, title: "Reverse Linked List", difficulty: "Easy", topic: "Linked List", companies: ["Microsoft", "Amazon", "Apple", "Google"], description: "Given the head of a singly linked list, reverse the list, and return the reversed list.", example: "Input: head = [1,2,3,4,5]\nOutput: [5,4,3,2,1]", constraints: "0 <= Number of nodes <= 5000\n-5000 <= Node.val <= 5000", sampleInput: "1 2 3 4 5", expectedOutput: "5 4 3 2 1", hint: "Iterate through the list using three pointers: prev (null), curr (head), and next.", solution: "Initialize prev = null, curr = head. While curr != null: store next = curr.next, reverse link curr.next = prev, move prev = curr and curr = next. Return prev."
 },
 
 {
-  id: 33, title: "Merge Two Sorted Lists", difficulty: "Easy", topic: "Linked List", companies: ["Google"], description: "Merge sorted lists.", example: "[1,2,4],[1,3,4]", constraints: "0 <= n <= 50"
+  id: 33, title: "Merge Two Sorted Lists", difficulty: "Easy", topic: "Linked List", companies: ["Google", "Amazon", "Meta", "Microsoft"], description: "You are given the heads of two sorted linked lists list1 and list2. Merge the two lists into one sorted list. The list should be made by splicing together the nodes of the first two lists.", example: "Input: list1 = [1,2,4], list2 = [1,3,4]\nOutput: [1,1,2,3,4]", constraints: "0 <= Number of nodes <= 50\n-100 <= Node.val <= 100", sampleInput: "1 2 4\n1 3 4", expectedOutput: "1 1 2 3 4", hint: "Create a dummy head node. Compare current nodes of list1 and list2 and append the smaller one.", solution: "Use dummy node dummy = new ListNode(0). While list1 and list2 exist, append smaller val node to tail. Attach any remaining nodes at the end."
 },
 
 {
-  id: 34, title: "Remove Nth Node From End", difficulty: "Medium", topic: "Linked List", companies: ["Amazon"], description: "Remove nth node from end.", example: "[1,2,3,4,5],2", constraints: "1 <= n <= 30"
+  id: 34, title: "Remove Nth Node From End of List", difficulty: "Medium", topic: "Linked List", companies: ["Amazon", "Meta", "Google", "Microsoft"], description: "Given the head of a linked list, remove the nth node from the end of the list and return its head.", example: "Input: head = [1,2,3,4,5], n = 2\nOutput: [1,2,3,5]", constraints: "1 <= Number of nodes <= 30\n1 <= n <= size of list", sampleInput: "1 2 3 4 5\n2", expectedOutput: "1 2 3 5", hint: "Maintain two pointers with an n-node gap between them.", solution: "Advance fast pointer n steps ahead. Then move dummy/slow and fast simultaneously until fast reaches the end. Update slow.next = slow.next.next."
 },
 
 {
-  id: 35, title: "Add Two Numbers", difficulty: "Medium", topic: "Linked List", companies: ["Meta"], description: "Add two linked-list numbers.", example: "[2,4,3]+[5,6,4]", constraints: "1 <= n <= 100"
+  id: 35, title: "Add Two Numbers", difficulty: "Medium", topic: "Linked List", companies: ["Meta", "Amazon", "Microsoft", "Google"], description: "You are given two non-empty linked lists representing two non-negative integers. The digits are stored in reverse order, and each of their nodes contains a single digit. Add the two numbers and return the sum as a linked list.", example: "Input: l1 = [2,4,3], l2 = [5,6,4]\nOutput: [7,0,8]\nExplanation: 342 + 465 = 807.", constraints: "1 <= Number of nodes <= 100\n0 <= Node.val <= 9", sampleInput: "2 4 3\n5 6 4", expectedOutput: "7 0 8", hint: "Simulate elementary math addition column-by-column keeping track of the carry.", solution: "Loop while l1 != null || l2 != null || carry != 0. Sum = val1 + val2 + carry. New node value = sum % 10, carry = sum / 10."
 },
 
 {
@@ -854,43 +854,43 @@ const codingQuestions = [
 },
 
 {
-  id: 231, title: "Find Duplicate Number", difficulty: "Medium", topic: "Linked List", companies: ["Amazon"], description: "Find duplicate element.", example: "[1,3,4,2,2]", constraints: "2 <= n <= 10^5"
+  id: 231, title: "Find Duplicate Number", difficulty: "Medium", topic: "Linked List", companies: ["Amazon", "Microsoft", "Google"], description: "Given an array of integers nums containing n + 1 integers where each integer is in the range [1, n] inclusive. There is only one repeated number in nums, return this repeated number.", example: "Input: nums = [1,3,4,2,2]\nOutput: 2", constraints: "1 <= n <= 10^5\nnums[i] is in range [1, n]", sampleInput: "1 3 4 2 2", expectedOutput: "2", hint: "Treat the array as a linked list where nums[i] points to index nums[i], then apply Floyd's Cycle Detection.", solution: "Phase 1: Move slow = nums[slow] and fast = nums[nums[fast]] until they meet. Phase 2: Reset slow to 0, advance slow and fast by 1 step until they meet."
 },
 
 {
-  id: 232, title: "Reorder List", difficulty: "Medium", topic: "Linked List", companies: ["Google"], description: "Reorder linked list.", example: "1→2→3→4", constraints: "1 <= n <= 5*10^4"
+  id: 232, title: "Reorder List", difficulty: "Medium", topic: "Linked List", companies: ["Google", "Amazon", "Meta"], description: "You are given the head of a singly linked-list L0 \u2192 L1 \u2192 \u2026 \u2192 Ln-1 \u2192 Ln. Reorder the list to be: L0 \u2192 Ln \u2192 L1 \u2192 Ln-1 \u2192 L2 \u2192 Ln-2 \u2192 \u2026 You may not modify the values in the list's nodes.", example: "Input: head = [1,2,3,4,5]\nOutput: [1,5,2,4,3]", constraints: "1 <= Number of nodes <= 5*10^4", sampleInput: "1 2 3 4 5", expectedOutput: "1 5 2 4 3", hint: "1. Find middle node. 2. Reverse second half of list. 3. Merge first half and reversed second half alternately.", solution: "Use slow/fast to find middle. Reverse second half in place. Interleave nodes from first and second half."
 },
 
 {
-  id: 233, title: "Copy List with Random Pointer", difficulty: "Medium", topic: "Linked List", companies: ["Meta"], description: "Deep copy list.", example: "linked list", constraints: "0 <= n <= 1000"
+  id: 233, title: "Copy List with Random Pointer", difficulty: "Medium", topic: "Linked List", companies: ["Meta", "Amazon", "Microsoft"], description: "A linked list of length n is given where each node contains an additional random pointer, which could point to any node in the list, or null. Construct a deep copy of the list.", example: "Input: head = [[7,null],[13,0],[11,4],[10,2],[1,0]]\nOutput: Deep copied list", constraints: "0 <= n <= 1000", sampleInput: "7 13 11 10 1", expectedOutput: "7 13 11 10 1", hint: "Use interleaving: create copy node and insert right after original node.", solution: "1. Create interleaved nodes: A -> A' -> B -> B'. 2. Set copy.random = orig.random.next. 3. Separate original and copied lists."
 },
 
 {
-  id: 234, title: "Sort List", difficulty: "Medium", topic: "Linked List", companies: ["Amazon"], description: "Sort linked list.", example: "4→2→1→3", constraints: "0 <= n <= 5*10^4"
+  id: 234, title: "Sort List", difficulty: "Medium", topic: "Linked List", companies: ["Amazon", "Google", "Meta"], description: "Given the head of a linked list, return the list after sorting it in ascending order in O(n log n) time and O(1) space complexity.", example: "Input: head = [4,2,1,3]\nOutput: [1,2,3,4]", constraints: "0 <= Number of nodes <= 5*10^4", sampleInput: "4 2 1 3", expectedOutput: "1 2 3 4", hint: "Apply Merge Sort recursively: divide the list using slow/fast pointers, sort both halves, and merge.", solution: "Find middle node, disconnect left and right halves. Recursively call sortList on both, then merge two sorted lists."
 },
 
 {
-  id: 235, title: "Odd Even Linked List", difficulty: "Medium", topic: "Linked List", companies: ["Google"], description: "Group odd-even nodes.", example: "1→2→3→4→5", constraints: "0 <= n <= 10^4"
+  id: 235, title: "Odd Even Linked List", difficulty: "Medium", topic: "Linked List", companies: ["Google", "Amazon", "Microsoft"], description: "Given the head of a singly linked list, group all the nodes with odd indices together followed by the nodes with even indices, and return the reordered list.", example: "Input: head = [1,2,3,4,5]\nOutput: [1,3,5,2,4]", constraints: "0 <= Number of nodes <= 10^4", sampleInput: "1 2 3 4 5", expectedOutput: "1 3 5 2 4", hint: "Maintain odd and even pointers alongside evenHead.", solution: "odd.next = even.next; odd = odd.next; even.next = odd.next; even = even.next. Connect odd.next = evenHead."
 },
 
 {
-  id: 236, title: "Intersection of Two Linked Lists", difficulty: "Easy", topic: "Linked List", companies: ["Meta"], description: "Find intersection node.", example: "listA,listB", constraints: "1 <= n <= 3*10^4"
+  id: 236, title: "Intersection of Two Linked Lists", difficulty: "Easy", topic: "Linked List", companies: ["Meta", "Amazon", "Apple"], description: "Given the heads of two singly linked-lists headA and headB, return the node at which the two lists intersect. If the two linked lists have no intersection at all, return null.", example: "Input: intersectVal = 8, listA = [4,1,8,4,5], listB = [5,6,1,8,4,5]\nOutput: Intersected at '8'", constraints: "1 <= Number of nodes <= 3*10^4", sampleInput: "4 1 8 4 5\n5 6 1 8 4 5", expectedOutput: "8", hint: "Traverse both lists with two pointers pA and pB. When pA reaches null, redirect to headB; when pB reaches null, redirect to headA.", solution: "Both pointers traverse lenA + lenB. They will meet at the intersection node or both reach null."
 },
 
 {
-  id: 237, title: "Remove Duplicates from Sorted List", difficulty: "Easy", topic: "Linked List", companies: ["Amazon"], description: "Delete duplicates.", example: "1→1→2", constraints: "0 <= n <= 300"
+  id: 237, title: "Remove Duplicates from Sorted List", difficulty: "Easy", topic: "Linked List", companies: ["Amazon", "Adobe", "Microsoft"], description: "Given the head of a sorted linked list, delete all duplicates such that each element appears only once. Return the linked list sorted as well.", example: "Input: head = [1,1,2,3,3]\nOutput: [1,2,3]", constraints: "0 <= Number of nodes <= 300", sampleInput: "1 1 2 3 3", expectedOutput: "1 2 3", hint: "Traverse current node: if curr.val == curr.next.val, skip curr.next by curr.next = curr.next.next.", solution: "Single loop pass over the list updating next pointers whenever duplicate adjacent values are found."
 },
 
 {
-  id: 238, title: "Swap Nodes in Pairs", difficulty: "Medium", topic: "Linked List", companies: ["Google"], description: "Swap adjacent pairs.", example: "1→2→3→4", constraints: "0 <= n <= 100"
+  id: 238, title: "Swap Nodes in Pairs", difficulty: "Medium", topic: "Linked List", companies: ["Google", "Amazon", "Meta"], description: "Given a linked list, swap every two adjacent nodes and return its head. You must solve the problem without modifying the values in the list's nodes.", example: "Input: head = [1,2,3,4]\nOutput: [2,1,4,3]", constraints: "0 <= Number of nodes <= 100", sampleInput: "1 2 3 4", expectedOutput: "2 1 4 3", hint: "Use dummy node. Swap first (p1) and second (p2) nodes by adjusting dummy.next, p1.next, and p2.next.", solution: "Iterate through pairs. Point prev.next to second, second.next to first, and first.next to next pair head."
 },
 
 {
-  id: 239, title: "Reverse Nodes in K Group", difficulty: "Hard", topic: "Linked List", companies: ["Meta"], description: "Reverse nodes in groups.", example: "k=2", constraints: "1 <= n <= 5000"
+  id: 239, title: "Reverse Nodes in k-Group", difficulty: "Hard", topic: "Linked List", companies: ["Meta", "Microsoft", "Amazon"], description: "Given the head of a linked list, reverse the nodes of a list k at a time, and return its modified list.", example: "Input: head = [1,2,3,4,5], k = 2\nOutput: [2,1,4,3,5]", constraints: "1 <= k <= n <= 5000", sampleInput: "1 2 3 4 5\n2", expectedOutput: "2 1 4 3 5", hint: "Count k nodes forward. If k nodes exist, reverse them and recursively attach remaining group.", solution: "Find kth node. Reverse the k nodes. Connect tail of reversed group to result of recursive call on (kth.next)."
 },
 
 {
-  id: 240, title: "Palindrome Linked List", difficulty: "Easy", topic: "Linked List", companies: ["Amazon"], description: "Check palindrome list.", example: "1→2→2→1", constraints: "1 <= n <= 10^5"
+  id: 240, title: "Palindrome Linked List", difficulty: "Easy", topic: "Linked List", companies: ["Amazon", "Microsoft", "Google"], description: "Given the head of a singly linked list, return true if it is a palindrome or false otherwise.", example: "Input: head = [1,2,2,1]\nOutput: true", constraints: "1 <= Number of nodes <= 10^5", sampleInput: "1 2 2 1", expectedOutput: "true", hint: "1. Find middle with slow/fast. 2. Reverse second half. 3. Compare values from head and reversed second half.", solution: "Time complexity O(N), Space complexity O(1) in-place algorithm."
 },
 
 {
@@ -3984,11 +3984,11 @@ const codingQuestions = [
 },
 
 {
-  id: 1022, title: "Linked List Cycle II", difficulty: "Medium", topic: "Linked List", companies: ["Google"], description: "Find cycle start.", example: "head", constraints: "0 <= nodes <= 10^4"
+  id: 1022, title: "Linked List Cycle II", difficulty: "Medium", topic: "Linked List", companies: ["Google", "Amazon", "Microsoft"], description: "Given the head of a linked list, return the node where the cycle begins. If there is no cycle, return null.", example: "Input: head = [3,2,0,-4], pos = 1\nOutput: tail connects to node index 1", constraints: "0 <= Number of nodes <= 10^4", sampleInput: "3 2 0 -4", expectedOutput: "2", hint: "When slow and fast meet, reset slow to head. Advance both slow and fast 1 step at a time until they meet.", solution: "Mathematical proof shows distance from head to cycle start equals distance from intersection point to cycle start."
 },
 
 {
-  id: 1023, title: "Middle of Linked List", difficulty: "Easy", topic: "Linked List", companies: ["Amazon"], description: "Find middle node.", example: "head", constraints: "1 <= nodes <= 100"
+  id: 1023, title: "Middle of Linked List", difficulty: "Easy", topic: "Linked List", companies: ["Amazon", "Meta", "Google"], description: "Given the head of a singly linked list, return the middle node of the linked list.", example: "Input: head = [1,2,3,4,5,6]\nOutput: [4,5,6]", constraints: "1 <= Number of nodes <= 100", sampleInput: "1 2 3 4 5 6", expectedOutput: "4", hint: "Use two pointers: slow advances 1 step, fast advances 2 steps.", solution: "When fast or fast.next reaches null, slow is at the middle node."
 },
 
 {
@@ -5868,6 +5868,65 @@ id: 1485, title: "KMP Pattern Matching", difficulty: "Hard", topic: "String", co
 },
 
 {id: 1500, title: "Advanced Trie Operations", difficulty: "Hard", topic: "Trie", companies: ["Amazon"], description: "Insert search delete prefix.", example: "operations", constraints: "1 <= ops <= 10^5"},
+{
+  id: 1501, title: "Add Two Numbers II", difficulty: "Medium", topic: "Linked List", companies: ["Amazon", "Microsoft", "Bloomberg"], description: "You are given two non-empty linked lists representing two non-negative integers. Most significant digit comes first. Add the two numbers and return sum as linked list.", example: "Input: l1 = [7,2,4,3], l2 = [5,6,4]\nOutput: [7,8,0,7]", constraints: "1 <= Number of nodes <= 100", sampleInput: "7 2 4 3\n5 6 4", expectedOutput: "7 8 0 7", hint: "Use two stacks to store digit values of l1 and l2 to process from least significant to most significant.", solution: "Pop values from stack, calculate sum and carry, and prepend new nodes to result list."
+},
+
+{
+  id: 1502, title: "Remove Duplicates from Sorted List II", difficulty: "Medium", topic: "Linked List", companies: ["Google", "Meta", "Amazon"], description: "Given the head of a sorted linked list, delete all nodes that have duplicate numbers, leaving only distinct numbers from original list.", example: "Input: head = [1,2,3,3,4,4,5]\nOutput: [1,2,5]", constraints: "0 <= Number of nodes <= 300", sampleInput: "1 2 3 3 4 4 5", expectedOutput: "1 2 5", hint: "Use dummy head node. Check if curr.next.val == curr.next.next.val; if duplicate exists, skip all matching nodes.", solution: "Maintain prev pointer before sequence of duplicates. Skip all duplicate nodes until distinct value is reached."
+},
+
+{
+  id: 1503, title: "Merge k Sorted Lists", difficulty: "Hard", topic: "Linked List", companies: ["Amazon", "Google", "Meta", "Microsoft"], description: "You are given an array of k linked-lists lists, each linked-list is sorted in ascending order. Merge all into one sorted list.", example: "Input: lists = [[1,4,5],[1,3,4],[2,6]]\nOutput: [1,1,2,3,4,4,5,6]", constraints: "0 <= k <= 10^4\n0 <= total nodes <= 10^4", sampleInput: "1 4 5, 1 3 4, 2 6", expectedOutput: "1 1 2 3 4 4 5 6", hint: "Use Min-Heap (Priority Queue) to extract the smallest head node across all k lists in O(log k) time.", solution: "Push head of all non-empty lists to Min-Heap. Pop smallest, append to merged list, and push node.next into heap."
+},
+
+{
+  id: 1504, title: "Delete Node in a Linked List", difficulty: "Easy", topic: "Linked List", companies: ["Adobe", "Apple", "Microsoft"], description: "There is a singly-linked list head and you are given a node to be deleted. You will not be given access to head, only the target node directly.", example: "Input: head = [4,5,1,9], node = 5\nOutput: [4,1,9]", constraints: "Target node is guaranteed not to be the tail node.", sampleInput: "4 5 1 9\n5", expectedOutput: "4 1 9", hint: "Copy the value of node.next into current node, then bypass node.next.", solution: "node.val = node.next.val; node.next = node.next.next; O(1) time and space."
+},
+
+{
+  id: 1505, title: "Flatten a Multilevel Doubly Linked List", difficulty: "Medium", topic: "Linked List", companies: ["Amazon", "Meta", "Apple"], description: "Given a doubly linked list with next, prev, and child pointers, flatten the list so all nodes appear in a single-level doubly linked list.", example: "Input: head = [1,2,3,4,5,6,null,null,null,7,8]\nOutput: [1,2,3,7,8,4,5,6]", constraints: "0 <= Number of nodes <= 1000", sampleInput: "1 2 3 4 5 6", expectedOutput: "1 2 3 4 5 6", hint: "Traverse list. When curr has child, save curr.next to stack, connect child as curr.next, and update prev links.", solution: "Use iteration with stack or recursion to insert child sublists directly after parent nodes."
+},
+
+{
+  id: 1506, title: "Rotate List", difficulty: "Medium", topic: "Linked List", companies: ["Google", "Amazon", "Microsoft"], description: "Given the head of a linked list, rotate the list to the right by k places.", example: "Input: head = [1,2,3,4,5], k = 2\nOutput: [4,5,1,2,3]", constraints: "0 <= Number of nodes <= 500\n0 <= k <= 2*10^9", sampleInput: "1 2 3 4 5\n2", expectedOutput: "4 5 1 2 3", hint: "Close list into ring (tail.next = head). Break ring at (len - k % len) node.", solution: "Compute length len. Connect tail to head. Advance (len - k % len) steps, set new head, and break next link."
+},
+
+{
+  id: 1507, title: "Partition List", difficulty: "Medium", topic: "Linked List", companies: ["Amazon", "Meta", "Google"], description: "Given head of a linked list and value x, partition it such that nodes less than x come before nodes >= x. Preserve original relative order.", example: "Input: head = [1,4,3,2,5,2], x = 3\nOutput: [1,2,2,4,3,5]", constraints: "0 <= Number of nodes <= 200", sampleInput: "1 4 3 2 5 2\n3", expectedOutput: "1 2 2 4 3 5", hint: "Use two dummy lists: small and large. Append nodes based on val < x.", solution: "Traverse original list, append < x to small list, >= x to large list. Connect small.next = largeHead.next."
+},
+
+{
+  id: 1508, title: "Reverse Linked List II", difficulty: "Medium", topic: "Linked List", companies: ["Meta", "Amazon", "Google"], description: "Given head of a linked list and integers left and right where left <= right, reverse nodes from position left to position right.", example: "Input: head = [1,2,3,4,5], left = 2, right = 4\nOutput: [1,4,3,2,5]", constraints: "1 <= left <= right <= n <= 500", sampleInput: "1 2 3 4 5\n2 4", expectedOutput: "1 4 3 2 5", hint: "Reach node before left. Sublist reversal for (right - left) steps using prev, curr, and temp pointers.", solution: "Maintain pre-left node pointer. Repeatedly move sublist nodes to front of sublist segment."
+},
+
+{
+  id: 1509, title: "Delete Middle Node of Linked List", difficulty: "Medium", topic: "Linked List", companies: ["Amazon", "Meta"], description: "Given head of a linked list, delete middle node (floor(n/2) index) and return head.", example: "Input: head = [1,3,4,7,1,2,6]\nOutput: [1,3,4,1,2,6]", constraints: "1 <= Number of nodes <= 10^5", sampleInput: "1 3 4 7 1 2 6", expectedOutput: "1 3 4 1 2 6", hint: "Slow/fast pointers. Slow starts behind dummy node so slow stops right before middle node.", solution: "When fast reaches end, slow.next = slow.next.next."
+},
+
+{
+  id: 1510, title: "Split Linked List in Parts", difficulty: "Medium", topic: "Linked List", companies: ["Amazon", "Google"], description: "Given head of a singly linked list and integer k, split list into k consecutive linked list parts with equal size as possible.", example: "Input: head = [1,2,3,4,5,6,7,8,9,10], k = 3\nOutput: [[1,2,3,4],[5,6,7],[8,9,10]]", constraints: "0 <= Number of nodes <= 1000\n1 <= k <= 50", sampleInput: "1 2 3 4 5 6 7 8 9 10\n3", expectedOutput: "parts created", hint: "Calculate length N. Base size N/k, remainder N%k. Give 1 extra node to first N%k parts.", solution: "Iterate k times. For each part, traverse required size, cut next pointer link, and store sublist head."
+},
+
+{
+  id: 1511, title: "Double a Number Represented as Linked List", difficulty: "Medium", topic: "Linked List", companies: ["Amazon", "Meta"], description: "Given head of linked list representing a number without leading zeroes, double value and return head of modified list.", example: "Input: head = [1,8,9]\nOutput: [3,7,8]", constraints: "1 <= Number of nodes <= 10^4", sampleInput: "1 8 9", expectedOutput: "3 7 8", hint: "If head.val >= 5, add new node 1 at start. For each node, carry comes from next node >= 5.", solution: "Single pass without reversing list by checking if next node >= 5."
+},
+
+{
+  id: 1512, title: "Design Linked List", difficulty: "Medium", topic: "Linked List", companies: ["Amazon", "Google", "Microsoft"], description: "Design implementation of Linked List supporting get, addAtHead, addAtTail, addAtIndex, deleteAtIndex.", example: "Input: addAtHead(1), addAtTail(3), addAtIndex(1,2), get(1)->2\nOutput: 2", constraints: "0 <= index, val <= 1000", sampleInput: "addAtHead(1), get(0)", expectedOutput: "1", hint: "Use doubly linked list with dummy head and tail sentinel nodes.", solution: "Doubly linked list allows O(1) head/tail insertions and O(min(k, N-k)) index traversals."
+},
+
+{
+  id: 1513, title: "LFU Cache (Least Frequently Used)", difficulty: "Hard", topic: "Linked List", companies: ["Google", "Amazon", "Meta"], description: "Design and implement LFU Cache with O(1) average time complexity for get and put operations.", example: "Input: capacity = 2, put(1,1), put(2,2), get(1), put(3,3) evicts 2\nOutput: LFUCache initialized", constraints: "1 <= capacity <= 3000", sampleInput: "capacity = 2", expectedOutput: "LFUCache initialized", hint: "Maintain map of key -> node and map of frequency -> DoublyLinkedList.", solution: "Track minFrequency to evict least frequently used node in O(1) time when capacity is full."
+},
+
+{
+  id: 1514, title: "Remove Linked List Elements", difficulty: "Easy", topic: "Linked List", companies: ["Amazon", "Microsoft"], description: "Given head of a linked list and an integer val, remove all nodes of linked list that has Node.val == val, and return new head.", example: "Input: head = [1,2,6,3,4,5,6], val = 6\nOutput: [1,2,3,4,5]", constraints: "0 <= Number of nodes <= 10^4", sampleInput: "1 2 6 3 4 5 6\n6", expectedOutput: "1 2 3 4 5", hint: "Use dummy node pointing to head. Traverse and bypass matching nodes.", solution: "dummy = new Node(0, head). While curr.next != null: if curr.next.val == val, curr.next = curr.next.next else curr = curr.next."
+},
+
+{
+  id: 1515, title: "LRU Cache", difficulty: "Hard", topic: "Linked List", companies: ["Google", "Meta", "Amazon"], description: "Design a data structure following Least Recently Used (LRU) cache constraints. Implement get and put in O(1) average time.", example: "Input: capacity = 2, put(1,1), put(2,2), get(1)->1, put(3,3) evicts 2\nOutput: LRUCache initialized", constraints: "1 <= capacity <= 3000", sampleInput: "capacity = 2", expectedOutput: "LRUCache initialized", hint: "HashMap for O(1) access + Doubly Linked List for O(1) removal and insertion at head.", solution: "Move accessed nodes to head of DLL. Evict node right before tail DLL node when cache is full."
+}
 ];
 console.log(codingQuestions.length);
 module.exports = codingQuestions;

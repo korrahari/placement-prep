@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import api from "../services/api";
+import { getUserItem, setUserItem } from "../utils/userStorage";
 
 const ROLES = [
   { id: "fullstack", name: "Full-Stack Developer", icon: "💻", desc: "Covers Frontend, Backend, Database, and System Architecture" },
@@ -274,14 +275,25 @@ export default function MockInterview() {
 
     setRecommendations(rec);
 
+    // Save user progress per user in userStorage
+    const existingMocks = getUserItem("mock_interviews", []);
+    const newRecord = {
+      id: "mock_" + Date.now(),
+      role: selectedRole.name,
+      level: selectedLevel.name,
+      score: score * 10,
+      communication: comm,
+      date: new Date().toLocaleDateString()
+    };
+    setUserItem("mock_interviews", [newRecord, ...existingMocks]);
+
     // Save user progress back to backend
     api.post("/api/progress/interview", {
-      user: "123456789",
       score: score * 10,
       strengths: ["Communication", "Technical Structure"],
       improvements: rec,
       recommendations: rec
-    }).catch((err) => console.log("Progress saved offline/locally:", err));
+    }).catch((err) => console.log("Progress saved locally:", err));
 
     setInterviewState("completed");
   };

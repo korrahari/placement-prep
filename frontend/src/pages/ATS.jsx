@@ -1,36 +1,39 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import api from "../services/api";
+import { getUserItem, setUserItem } from "../utils/userStorage";
 
 export default function ATS() {
   const [file, setFile] = useState(null);
   const [loading, setLoading] = useState(false);
-  const [scoreData, setScoreData] = useState({
-    score: 85,
-    status: "Great! Your resume is ATS friendly.",
-    breakdown: [
-      { label: "Skills", percent: 90, color: "bg-emerald-500" },
-      { label: "Keywords", percent: 80, color: "bg-emerald-400" },
-      { label: "Format", percent: 85, color: "bg-teal-500" },
-      { label: "Experience", percent: 68, color: "bg-amber-500" },
-      { label: "Education", percent: 82, color: "bg-blue-500" },
-    ],
-    strengths: [
-      "Strong technical coverage for Full-Stack & Frontend development roles.",
-      "Clear contact information and professional GitHub/LinkedIn profiles.",
-      "Standard document typography and well-formatted section headers."
-    ],
-    weaknesses: [
-      "Project descriptions lack quantifiable impact metrics (e.g., '% performance boost').",
-      "Limited mention of Cloud DevOps tools (Docker, AWS, CI/CD).",
-      "Career summary can be tailored more specifically to target job descriptions."
-    ],
-    missingSkills: ["Docker", "AWS / Cloud", "GraphQL", "CI/CD Pipelines", "System Design"],
-    suggestions: [
-      "Great! You have included relevant technical keywords.",
-      "Add more quantifiable achievements in your experience section.",
-      "Include key missing skills like Docker and Cloud deployment.",
-      "Ensure standard font styles and clear bullet point formatting."
-    ]
+  const [scoreData, setScoreData] = useState(() => {
+    return getUserItem("ats_data", {
+      score: 85,
+      status: "Great! Your resume is ATS friendly.",
+      breakdown: [
+        { label: "Skills", percent: 90, color: "bg-emerald-500" },
+        { label: "Keywords", percent: 80, color: "bg-emerald-400" },
+        { label: "Format", percent: 85, color: "bg-teal-500" },
+        { label: "Experience", percent: 68, color: "bg-amber-500" },
+        { label: "Education", percent: 82, color: "bg-blue-500" },
+      ],
+      strengths: [
+        "Strong technical coverage for Full-Stack & Frontend development roles.",
+        "Clear contact information and professional GitHub/LinkedIn profiles.",
+        "Standard document typography and well-formatted section headers."
+      ],
+      weaknesses: [
+        "Project descriptions lack quantifiable impact metrics (e.g., '% performance boost').",
+        "Limited mention of Cloud DevOps tools (Docker, AWS, CI/CD).",
+        "Career summary can be tailored more specifically to target job descriptions."
+      ],
+      missingSkills: ["Docker", "AWS / Cloud", "GraphQL", "CI/CD Pipelines", "System Design"],
+      suggestions: [
+        "Great! You have included relevant technical keywords.",
+        "Add more quantifiable achievements in your experience section.",
+        "Include key missing skills like Docker and Cloud deployment.",
+        "Ensure standard font styles and clear bullet point formatting."
+      ]
+    });
   });
 
   const handleFileChange = (e) => {
@@ -52,7 +55,7 @@ export default function ATS() {
       });
 
       if (res.data) {
-        setScoreData({
+        const newScore = {
           score: res.data.score || 82,
           status: (res.data.score || 82) >= 75 ? "Great! Your resume is ATS friendly." : "Needs optimization for ATS.",
           breakdown: [
@@ -75,15 +78,21 @@ export default function ATS() {
             "Include more quantifiable achievements in project descriptions.",
             "Align key tech skills with target job postings."
           ]
-        });
+        };
+        setScoreData(newScore);
+        setUserItem("ats_data", newScore);
+        setUserItem("ats_score", newScore.score);
       }
     } catch (err) {
       console.warn("Using local calculation fallback:", err);
-      setScoreData((prev) => ({
-        ...prev,
+      const fallbackScore = {
+        ...scoreData,
         score: 88,
         status: "Great! Your resume is ATS friendly."
-      }));
+      };
+      setScoreData(fallbackScore);
+      setUserItem("ats_data", fallbackScore);
+      setUserItem("ats_score", 88);
     } finally {
       setLoading(false);
     }

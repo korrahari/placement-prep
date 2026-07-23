@@ -49,7 +49,8 @@ mongoose
     }
   })
   .catch((err) => {
-    console.warn("⚠️ MongoDB not connected locally. Operating with safe mock/in-memory authentication mode.");
+    console.warn("⚠️ MongoDB connection notice:", err.message || err);
+    console.warn("Operating with safe mock/in-memory authentication fallback mode.");
   });
 
 // API Routes

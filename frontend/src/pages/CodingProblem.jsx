@@ -3,6 +3,7 @@ import { API_BASE_URL } from "../services/api";
 import { Link, useParams } from "react-router-dom";
 import codingQuestions from "../data/codingQuestions";
 import Editor from "@monaco-editor/react";
+import { getUserItem, setUserItem } from "../utils/userStorage";
 
 export default function CodingProblem() {
 
@@ -19,7 +20,7 @@ export default function CodingProblem() {
   const [language, setLanguage] = useState("java");
 
   const [code, setCode] = useState(
-  localStorage.getItem(`code-${id}`) ||
+    getUserItem(`code-${id}`, 
 `class Solution {
 
     public int[] twoSum(int[] nums, int target) {
@@ -27,7 +28,8 @@ export default function CodingProblem() {
     }
 
 }`
-);
+    )
+  );
 
   const [output, setOutput] = useState(
     "Output will appear here..."
@@ -283,7 +285,7 @@ if (data.stdout) {
   onChange={(value) => {
     setCode(value || "");
 
-    localStorage.setItem(
+    setUserItem(
       `code-${id}`,
       value || ""
     );
@@ -348,36 +350,19 @@ if (data.stdout) {
   disabled={!canSubmit}
   onClick={() => {
 
-    const solved =
-      JSON.parse(
-        localStorage.getItem("solved")
-      ) || [];
+    const solved = getUserItem("solved", []);
 
     if (!solved.includes(problem.id)) {
 
       solved.push(problem.id);
 
-      localStorage.setItem(
-        "solved",
-        JSON.stringify(solved)
-      );
+      setUserItem("solved", solved);
 
-      const xp =
-        Number(
-          localStorage.getItem("xp")
-        ) || 0;
+      const xp = Number(getUserItem("xp", 0)) || 0;
 
-      localStorage.setItem(
-        "xp",
-        xp + 10
-      );
+      setUserItem("xp", xp + 10);
 
-      const history =
-        JSON.parse(
-          localStorage.getItem(
-            "submissionHistory"
-          )
-        ) || [];
+      const history = getUserItem("submissionHistory", []);
 
       history.push({
         problemId: problem.id,
@@ -386,10 +371,7 @@ if (data.stdout) {
         date: new Date().toLocaleString()
       });
 
-      localStorage.setItem(
-        "submissionHistory",
-        JSON.stringify(history)
-      );
+      setUserItem("submissionHistory", history);
 
     }
 

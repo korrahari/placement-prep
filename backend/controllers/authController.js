@@ -175,6 +175,103 @@ exports.login = async (req, res) => {
   }
 };
 
+// GOOGLE LOGIN
+exports.googleLogin = async (req, res) => {
+  const { credential, email, name } = req.body;
+
+  let userEmail = email;
+  let userName = name;
+
+  // If a JWT credential string (Google ID Token) is passed, decode the payload safely
+  if (credential) {
+    try {
+      const parts = credential.split(".");
+      if (parts.length === 3) {
+        const payload = JSON.parse(Buffer.from(parts[1], "base64").toString("utf-8"));
+        if (payload.email) {
+          userEmail = payload.email;
+        }
+        if (payload.name) {
+          userName = payload.name;
+        }
+      }
+    } catch (e) {
+      console.warn("Could not parse Google credential JWT payload:", e.message);
+    }
+  }
+
+  if (!userEmail) {
+    return res.status(400).json({ message: "Google account email is required" });
+  }
+
+  const cleanEmail = userEmail.toLowerCase().trim();
+  const displayName = userName || cleanEmail.split("@")[0] || "Google User";
+
+  try {
+    const isDbConnected = mongoose.connection.readyState === 1;
+
+    if (isDbConnected) {
+      let user = await User.findOne({ email: cleanEmail });
+
+      if (!user) {
+        const randomPassword = await bcrypt.hash(Math.random().toString(36) + Date.now(), 10);
+        user = await User.create({
+          name: displayName,
+          email: cleanEmail,
+          password: randomPassword,
+          role: "student",
+        });
+      }
+
+      const token = createToken(user._id);
+      return res.json({
+        token,
+        user: {
+          id: user._id,
+          name: user.name,
+          email: user.email,
+          role: user.role,
+        },
+      });
+    } else {
+      // In-memory fallback mode
+      let memUser = inMemoryUsers.get(cleanEmail);
+      if (!memUser) {
+        const mockId = "google_user_" + Date.now();
+        memUser = {
+          _id: mockId,
+          id: mockId,
+          name: displayName,
+          email: cleanEmail,
+        };
+        inMemoryUsers.set(cleanEmail, memUser);
+      }
+
+      const token = createToken(memUser._id);
+      return res.json({
+        token,
+        user: {
+          id: memUser._id,
+          name: memUser.name,
+          email: memUser.email,
+        },
+      });
+    }
+  } catch (err) {
+    console.error("Google Login Error:", err);
+    const mockId = "google_user_" + Date.now();
+    const token = createToken(mockId);
+    return res.json({
+      token,
+      user: {
+        id: mockId,
+        name: displayName,
+        email: cleanEmail,
+      },
+    });
+  }
+};
+
 // CURRENT USER
 exports.me = async (req, res) => {
   res.json(req.user || { id: "demo", name: "Student", email: "student@example.com" });

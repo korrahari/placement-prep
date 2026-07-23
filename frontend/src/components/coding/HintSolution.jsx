@@ -52,7 +52,7 @@ export default function HintSolution({ hint, solution }) {
             color: "white",
           }}
         >
-          {hint}
+          {hint || "💡 Analyze optimal time/space complexity. Consider standard data structures (Hash Map, Two Pointers, Binary Search, Sliding Window, Trees, or Graphs) for an efficient solution."}
         </div>
       )}
 
@@ -67,7 +67,7 @@ export default function HintSolution({ hint, solution }) {
             overflowX: "auto",
           }}
         >
-          {solution}
+          {solution || "// Solution Approach:\n// 1. Parse inputs and handle edge cases.\n// 2. Apply target algorithm logic for optimal runtime complexity.\n// 3. Return output meeting constraints."}
         </pre>
       )}
     </div>

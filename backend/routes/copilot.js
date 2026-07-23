@@ -3,8 +3,12 @@ const express = require("express");
 const router = express.Router();
 const Groq = require("groq-sdk");
 const mongoose = require("mongoose");
+const auth = require("../middleware/auth");
 
-// In-memory fallback chat store when MongoDB is offline
+// Apply auth middleware to all copilot routes for user data isolation
+router.use(auth);
+
+// In-memory fallback chat store per user when MongoDB is offline
 const inMemoryChats = new Map();
 
 // Helper to generate mock AI responses when GROQ key is missing
@@ -53,6 +57,9 @@ router.post("/", async (req, res) => {
       return res.status(400).json({ error: "Question is required" });
     }
 
+    const userEmail = (req.user?.email || "guest@placementprep.com").toLowerCase();
+    const userId = req.user?._id || req.user?.id;
+
     let aiAnswer = "";
 
     if (process.env.GROQ_API_KEY) {
@@ -86,15 +93,17 @@ router.post("/", async (req, res) => {
       try {
         let chat;
         if (chatId) {
-          chat = await Chat.findById(chatId);
+          chat = await Chat.findOne({ _id: chatId, $or: [{ userEmail }, { user: userId }] });
           if (!chat) {
-            chat = await Chat.create({ title, messages: [] });
+            chat = await Chat.create({ title, userEmail, user: userId, messages: [] });
           }
           chat.messages.push({ question, answer: aiAnswer });
           await chat.save();
         } else {
           chat = await Chat.create({
             title,
+            userEmail,
+            user: userId,
             messages: [{ question, answer: aiAnswer }],
           });
         }
@@ -104,10 +113,11 @@ router.post("/", async (req, res) => {
       }
     }
 
-    // In-memory chat fallback
-    let targetChatId = chatId || "chat_" + Date.now();
+    // In-memory user-isolated chat fallback
+    let targetChatId = chatId || `chat_${userEmail}_${Date.now()}`;
     let chatData = inMemoryChats.get(targetChatId) || {
       _id: targetChatId,
+      userEmail,
       title,
       messages: [],
       createdAt: new Date(),
@@ -130,62 +140,88 @@ router.post("/", async (req, res) => {
   }
 });
 
-// Get History
+// Get History for logged-in user
 router.get("/history", async (req, res) => {
   try {
+    const userEmail = (req.user?.email || "guest@placementprep.com").toLowerCase();
+    const userId = req.user?._id || req.user?.id;
+
     const isDbConnected = mongoose.connection.readyState === 1;
     if (isDbConnected) {
       try {
-        const chats = await Chat.find().sort({ createdAt: -1 });
+        const chats = await Chat.find({
+          $or: [{ userEmail }, { user: userId }]
+        }).sort({ createdAt: -1 });
         return res.json(chats);
       } catch (dbErr) {
         // Fallthrough
       }
     }
 
-    const chats = Array.from(inMemoryChats.values()).sort(
-      (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
-    );
-    res.json(chats);
+    const userChats = Array.from(inMemoryChats.values())
+      .filter((c) => c.userEmail === userEmail)
+      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+    res.json(userChats);
   } catch (error) {
-    res.json(Array.from(inMemoryChats.values()));
+    res.json([]);
   }
 });
 
-// Delete All Chats
+// Delete All Chats for logged-in user
 router.delete("/clear", async (req, res) => {
   try {
+    const userEmail = (req.user?.email || "guest@placementprep.com").toLowerCase();
+    const userId = req.user?._id || req.user?.id;
+
     const isDbConnected = mongoose.connection.readyState === 1;
     if (isDbConnected) {
       try {
-        await Chat.deleteMany({});
+        await Chat.deleteMany({
+          $or: [{ userEmail }, { user: userId }]
+        });
       } catch (dbErr) {
         // Fallthrough
       }
     }
-    inMemoryChats.clear();
-    res.json({ message: "All chats deleted" });
+
+    for (const [id, chat] of inMemoryChats.entries()) {
+      if (chat.userEmail === userEmail) {
+        inMemoryChats.delete(id);
+      }
+    }
+
+    res.json({ message: "User chat history cleared" });
   } catch (error) {
-    inMemoryChats.clear();
-    res.json({ message: "All chats deleted" });
+    res.json({ message: "User chat history cleared" });
   }
 });
 
-// Delete One Chat
+// Delete One Chat for logged-in user
 router.delete("/:id", async (req, res) => {
   try {
+    const userEmail = (req.user?.email || "guest@placementprep.com").toLowerCase();
+    const userId = req.user?._id || req.user?.id;
+
     const isDbConnected = mongoose.connection.readyState === 1;
     if (isDbConnected) {
       try {
-        await Chat.findByIdAndDelete(req.params.id);
+        await Chat.findOneAndDelete({
+          _id: req.params.id,
+          $or: [{ userEmail }, { user: userId }]
+        });
       } catch (dbErr) {
         // Fallthrough
       }
     }
-    inMemoryChats.delete(req.params.id);
+
+    const existing = inMemoryChats.get(req.params.id);
+    if (existing && existing.userEmail === userEmail) {
+      inMemoryChats.delete(req.params.id);
+    }
+
     res.json({ message: "Chat deleted" });
   } catch (error) {
-    inMemoryChats.delete(req.params.id);
     res.json({ message: "Chat deleted" });
   }
 });

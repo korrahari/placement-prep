@@ -23,9 +23,10 @@ import Contest from "./pages/Contest";
 import ContestHistory from "./pages/ContestHistory";
 
 import Profile from "./pages/Profile";
-import SubmissionHistory from "./pages/SubmissionHistory";
 import GitHubAnalyzer from "./pages/GitHubAnalyzer";
 import LinkedInOptimizer from "./pages/LinkedInOptimizer";
+import GoogleAuthPopup from "./pages/GoogleAuthPopup";
+import GoogleCallback from "./pages/GoogleCallback";
 
 export default function App() {
   return (
@@ -34,6 +35,8 @@ export default function App() {
         {/* Public Authentication */}
         <Route path="/" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/google-auth-popup" element={<GoogleAuthPopup />} />
+        <Route path="/google-callback" element={<GoogleCallback />} />
 
         {/* Authenticated Platform Pages wrapped with Layout Sidebar */}
         <Route element={<Layout />}>
@@ -51,7 +54,6 @@ export default function App() {
           <Route path="/linkedin" element={<LinkedInOptimizer />} />
           <Route path="/github" element={<GitHubAnalyzer />} />
           <Route path="/profile" element={<Profile />} />
-          <Route path="/history" element={<SubmissionHistory />} />
           <Route path="*" element={<Dashboard />} />
         </Route>
       </Routes>

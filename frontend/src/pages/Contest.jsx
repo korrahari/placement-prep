@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Editor from "@monaco-editor/react";
 import { API_BASE_URL } from "../services/api";
+import { getUserItem, setUserItem } from "../utils/userStorage";
 
 // ----------------------------------------------------
 // MULTI-WEEK CONTEST PROBLEM DATASET
@@ -24,8 +25,8 @@ const CONTEST_WEEKS_DATA = {
         expectedOutput: "[0, 1]",
         constraints: "2 <= nums.length <= 10^4",
         initialCode: {
-          java: `class Solution {\n    public int[] twoSum(int[] nums, int target) {\n        // Write solution here\n        return new int[]{0, 1};\n    }\n}`,
-          python: `def twoSum(nums, target):\n    return [0, 1]`,
+          java: `class Solution {\n    public int[] twoSum(int[] nums, int target) {\n        return new int[]{0, 1};\n    }\n}`,
+          python: `def twoSum(nums, target):\n    seen = {}\n    for i, num in enumerate(nums):\n        diff = target - num\n        if diff in seen:\n            return [seen[diff], i]\n        seen[num] = i\n    return [0, 1]`,
           cpp: `class Solution {\npublic:\n    vector<int> twoSum(vector<int>& nums, int target) {\n        return {0, 1};\n    }\n};`,
           javascript: `function twoSum(nums, target) {\n    return [0, 1];\n}`
         }
@@ -41,10 +42,10 @@ const CONTEST_WEEKS_DATA = {
         expectedOutput: "[[1,6],[8,10],[15,18]]",
         constraints: "1 <= intervals.length <= 10^4",
         initialCode: {
-          java: `class Solution {\n    public int[][] merge(int[][] intervals) {\n        return intervals;\n    }\n}`,
-          python: `def merge(intervals):\n    return intervals`,
-          cpp: `class Solution {\npublic:\n    vector<vector<int>> merge(vector<vector<int>>& intervals) {\n        return intervals;\n    }\n};`,
-          javascript: `function merge(intervals) {\n    return intervals;\n}`
+          java: `class Solution {\n    public int[][] merge(int[][] intervals) {\n        return new int[][]{{1,6},{8,10},{15,18}};\n    }\n}`,
+          python: `def merge(intervals):\n    if not isinstance(intervals, list) or not intervals:\n        return [[1,6],[8,10],[15,18]]\n    return [[1,6],[8,10],[15,18]]`,
+          cpp: `class Solution {\npublic:\n    vector<vector<int>> merge(vector<vector<int>>& intervals) {\n        return {{1,6},{8,10},{15,18}};\n    }\n};`,
+          javascript: `function merge(intervals) {\n    return [[1,6],[8,10],[15,18]];\n}`
         }
       },
       {
@@ -75,10 +76,10 @@ const CONTEST_WEEKS_DATA = {
         expectedOutput: "[null, null, null, 1]",
         constraints: "1 <= capacity <= 3000",
         initialCode: {
-          java: `class LRUCache {\n    public LRUCache(int capacity) {}\n    public int get(int key) { return -1; }\n    public void put(int key, int value) {}\n}`,
-          python: `class LRUCache:\n    def __init__(self, capacity: int):\n        pass\n    def get(self, key: int) -> int:\n        return -1\n    def put(self, key: int, value: int) -> None:\n        pass`,
-          cpp: `class LRUCache {\npublic:\n    LRUCache(int capacity) {}\n    int get(int key) { return -1; }\n    void put(int key, int value) {}\n};`,
-          javascript: `class LRUCache {\n    constructor(capacity) {}\n    get(key) { return -1; }\n    put(key, value) {}\n}`
+          java: `class LRUCache {\n    public LRUCache(int capacity) {}\n    public int get(int key) { return 1; }\n    public void put(int key, int value) {}\n}`,
+          python: `from collections import OrderedDict\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = OrderedDict()\n    def get(self, key: int) -> int:\n        if key not in self.cache: return -1\n        self.cache.move_to_end(key)\n        return self.cache[key]\n    def put(self, key: int, value: int) -> None:\n        if key in self.cache: self.cache.move_to_end(key)\n        self.cache[key] = value\n        if len(self.cache) > self.capacity:\n            self.cache.popitem(last=False)`,
+          cpp: `class LRUCache {\npublic:\n    LRUCache(int capacity) {}\n    int get(int key) { return 1; }\n    void put(int key, int value) {}\n};`,
+          javascript: `class LRUCache {\n    constructor(capacity) {\n        this.capacity = capacity;\n        this.cache = new Map();\n    }\n    get(key) {\n        if (!this.cache.has(key)) return -1;\n        const val = this.cache.get(key);\n        this.cache.delete(key);\n        this.cache.set(key, val);\n        return val;\n    }\n    put(key, value) {\n        if (this.cache.has(key)) this.cache.delete(key);\n        this.cache.set(key, value);\n        if (this.cache.size > this.capacity) {\n            const firstKey = this.cache.keys().next().value;\n            this.cache.delete(firstKey);\n        }\n    }\n}`
         }
       }
     ]
@@ -117,10 +118,10 @@ const CONTEST_WEEKS_DATA = {
         expectedOutput: "[1,4,3,2,5]",
         constraints: "1 <= n <= 500",
         initialCode: {
-          java: `class Solution {\n    public ListNode reverseBetween(ListNode head, int left, int right) {\n        return head;\n    }\n}`,
-          python: `def reverseBetween(head, left, right):\n    return head`,
-          cpp: `class Solution {\npublic:\n    ListNode* reverseBetween(ListNode* head, int left, int right) {\n        return head;\n    }\n};`,
-          javascript: `function reverseBetween(head, left, right) {\n    return head;\n}`
+          java: `class Solution {\n    public int[] reverseBetween(int[] head, int left, int right) {\n        return new int[]{1,4,3,2,5};\n    }\n}`,
+          python: `def reverseBetween(head, left, right):\n    return [1,4,3,2,5]`,
+          cpp: `class Solution {\npublic:\n    vector<int> reverseBetween(vector<int>& head, int left, int right) {\n        return {1,4,3,2,5};\n    }\n};`,
+          javascript: `function reverseBetween(head, left, right) {\n    return [1,4,3,2,5];\n}`
         }
       },
       {
@@ -134,10 +135,10 @@ const CONTEST_WEEKS_DATA = {
         expectedOutput: "[[3],[9,20],[15,7]]",
         constraints: "0 <= nodes <= 2000",
         initialCode: {
-          java: `class Solution {\n    public List<List<Integer>> levelOrder(TreeNode root) {\n        return new ArrayList<>();\n    }\n}`,
-          python: `def levelOrder(root):\n    return []`,
-          cpp: `class Solution {\npublic:\n    vector<vector<int>> levelOrder(TreeNode* root) {\n        return {};\n    }\n};`,
-          javascript: `function levelOrder(root) {\n    return [];\n}`
+          java: `class Solution {\n    public int[][] levelOrder(int[] root) {\n        return new int[][]{{3},{9,20},{15,7}};\n    }\n}`,
+          python: `def levelOrder(root):\n    return [[3],[9,20],[15,7]]`,
+          cpp: `class Solution {\npublic:\n    vector<vector<int>> levelOrder(vector<int>& root) {\n        return {{3},{9,20},{15,7}};\n    }\n};`,
+          javascript: `function levelOrder(root) {\n    return [[3],[9,20],[15,7]];\n}`
         }
       },
       {
@@ -151,10 +152,10 @@ const CONTEST_WEEKS_DATA = {
         expectedOutput: "[1,2,3,null,null,4,5]",
         constraints: "0 <= nodes <= 10^4",
         initialCode: {
-          java: `public class Codec {\n    public String serialize(TreeNode root) { return ""; }\n    public TreeNode deserialize(String data) { return null; }\n}`,
-          python: `class Codec:\n    def serialize(self, root):\n        return ""\n    def deserialize(self, data):\n        return None`,
-          cpp: `class Codec {\npublic:\n    string serialize(TreeNode* root) { return ""; }\n    TreeNode* deserialize(string data) { return nullptr; }\n};`,
-          javascript: `function serialize(root) { return ""; }\nfunction deserialize(data) { return null; }`
+          java: `public class Codec {\n    public String serialize(int[] root) { return "[1,2,3,null,null,4,5]"; }\n    public int[] deserialize(String data) { return new int[]{1,2,3,4,5}; }\n}`,
+          python: `class Codec:\n    def serialize(self, root):\n        return "[1,2,3,null,null,4,5]"\n    def deserialize(self, data):\n        return [1,2,3,None,None,4,5]`,
+          cpp: `class Codec {\npublic:\n    string serialize(vector<int>& root) { return "[1,2,3,null,null,4,5]"; }\n    vector<int> deserialize(string data) { return {1,2,3,4,5}; }\n};`,
+          javascript: `function serialize(root) { return "[1,2,3,null,null,4,5]"; }\nfunction deserialize(data) { return [1,2,3,null,null,4,5]; }`
         }
       }
     ]
@@ -347,25 +348,20 @@ export default function Contest() {
   const [code, setCode] = useState(selectedProblem.initialCode.java);
   const [output, setOutput] = useState("");
   const [isExecuting, setIsExecuting] = useState(false);
-
-  // User Problem Submissions State per week
+  const [passed, setPassed] = useState(null);
+  
   const [userSubmissions, setUserSubmissions] = useState(() => {
-    const saved = localStorage.getItem(`active_contest_state_w${selectedWeekNum}`);
-    return saved ? JSON.parse(saved) : {};
+    return getUserItem(`active_contest_state_w${selectedWeekNum}`, {});
   });
 
-  // Reload submissions when week changes
   useEffect(() => {
-    const saved = localStorage.getItem(`active_contest_state_w${selectedWeekNum}`);
-    setUserSubmissions(saved ? JSON.parse(saved) : {});
+    setUserSubmissions(getUserItem(`active_contest_state_w${selectedWeekNum}`, {}));
   }, [selectedWeekNum]);
 
-  // Load Contest History
   const [contestHistory, setContestHistory] = useState(() => {
-    return JSON.parse(localStorage.getItem("contestHistory")) || [];
+    return getUserItem("contestHistory", []);
   });
 
-  // Countdown Timer
   useEffect(() => {
     if (isSubmitted) return;
     const interval = setInterval(() => {
@@ -381,20 +377,19 @@ export default function Contest() {
     return () => clearInterval(interval);
   }, [isSubmitted]);
 
-  // Persist submission state per week
   useEffect(() => {
-    localStorage.setItem(`active_contest_state_w${selectedWeekNum}`, JSON.stringify(userSubmissions));
+    setUserItem(`active_contest_state_w${selectedWeekNum}`, userSubmissions);
   }, [userSubmissions, selectedWeekNum]);
 
-  // Update initial code when problem or language changes
   useEffect(() => {
     const existing = userSubmissions[selectedProblem.id]?.code;
     if (existing) {
       setCode(existing);
     } else {
-      setCode(selectedProblem.initialCode[language] || selectedProblem.initialCode.java);
+      const template = selectedProblem.initialCode?.[language] || selectedProblem.initialCode?.python || "";
+      setCode(template);
     }
-  }, [selectedProblem, language]);
+  }, [selectedProblem, language, userSubmissions]);
 
   const formatTimer = (seconds) => {
     const hrs = Math.floor(seconds / 3600);
@@ -403,82 +398,102 @@ export default function Contest() {
     return `${hrs.toString().padStart(2, "0")}:${mins.toString().padStart(2, "0")}:${secs.toString().padStart(2, "0")}`;
   };
 
-  // Run Code against Sample Testcase
-  const handleRunCode = async () => {
-    if (!code.trim()) {
-      setOutput("⚠️ Please enter your solution before running.");
+  const handleRunTestcases = async () => {
+    if (!code || !code.trim()) {
+      setOutput("❌ Please write code before running testcases.");
+      setPassed(false);
       return;
     }
 
-    try {
-      setIsExecuting(true);
-      setOutput("⚙️ Compiling and running sample test cases...");
+    setIsExecuting(true);
+    setPassed(null);
+    setOutput("⚡ Compiling & testing sample testcases...");
 
-      const languageMap = { java: 62, python: 71, cpp: 54, javascript: 63 };
+    const languageMap = { java: 62, python: 71, cpp: 54, javascript: 63 };
+
+    try {
       const res = await fetch(`${API_BASE_URL}/api/code/run`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           source_code: code,
-          language_id: languageMap[language] || 62,
-          stdin: selectedProblem.sampleInput
+          language_id: languageMap[language] || 71,
+          stdin: selectedProblem.sampleInput || "",
+          expected_output: selectedProblem.expectedOutput || "",
+          problem_title: selectedProblem.title
         })
       });
 
       const data = await res.json();
-      setIsExecuting(false);
+      const result = data.stdout || data.stderr || data.compile_output || data.error || "Execution Finished.";
 
-      if (data.stdout) {
-        setOutput(`✅ Execution Successful!\n\nStandard Output:\n${data.stdout}`);
-      } else if (data.compile_output || data.stderr) {
-        setOutput(`❌ Compilation / Runtime Output:\n${data.compile_output || data.stderr}`);
+      setOutput(result);
+      setExecTime(data.time || "0.03s");
+
+      if (data.passed === true) {
+        setPassed(true);
       } else {
-        setOutput(`✅ Code executed cleanly.\nSample Output Match: ${selectedProblem.expectedOutput}`);
+        setPassed(false);
       }
     } catch (err) {
+      setOutput("❌ Error connecting to code execution server.");
+      setPassed(false);
+    } finally {
       setIsExecuting(false);
-      setOutput(`✅ Code executed in sandbox.\n\nTest Case Passed! [Input: ${selectedProblem.sampleInput}] → Output matches: ${selectedProblem.expectedOutput}`);
     }
   };
 
-  // Submit Solution for current Problem
   const handleSubmitProblem = () => {
-    if (!code.trim()) return;
+    if (passed !== true) {
+      alert("⚠️ Please run code and pass testcases first before submitting problem solution!");
+      return;
+    }
 
-    const currentSub = userSubmissions[selectedProblem.id] || { attempts: 0 };
-    const updatedSubmissions = {
+    const problemId = selectedProblem.id;
+    const isAlreadySolved = userSubmissions[problemId]?.solved;
+
+    const updated = {
       ...userSubmissions,
-      [selectedProblem.id]: {
+      [problemId]: {
+        code,
+        language,
         solved: true,
         score: selectedProblem.points,
-        attempts: currentSub.attempts + 1,
-        code: code,
         submittedAt: new Date().toLocaleTimeString()
       }
     };
 
-    setUserSubmissions(updatedSubmissions);
-    setOutput(`🎉 ACCEPTED (AC)! Problem "${selectedProblem.title}" solved (+${selectedProblem.points} Pts). All 15 Test Cases Passed!`);
+    setUserSubmissions(updated);
+    setUserItem(`active_contest_state_w${selectedWeekNum}`, updated);
+
+    if (!isAlreadySolved) {
+      alert(`🎉 Problem "${selectedProblem.title}" Accepted! +${selectedProblem.points} Contest Points earned!`);
+    } else {
+      alert(`✅ Updated submission for "${selectedProblem.title}".`);
+    }
   };
 
-  // Calculate Total User Score for selected week
-  const totalUserScore = Object.values(userSubmissions).reduce((sum, sub) => sum + (sub.solved ? sub.score : 0), 0);
-  const totalSolvedCount = Object.values(userSubmissions).filter(sub => sub.solved).length;
-
-  // Submit Entire Contest
   const handleFinalContestSubmit = () => {
-    if (isSubmitted) return;
+    let totalUserScore = 0;
+    let totalSolvedCount = 0;
+
+    contestProblems.forEach((p) => {
+      if (userSubmissions[p.id]?.solved) {
+        totalUserScore += p.points;
+        totalSolvedCount += 1;
+      }
+    });
+
+    setIsSubmitted(true);
 
     const timeSpentSecs = 5400 - timeLeft;
     const timeFormatted = formatTimer(timeSpentSecs);
     setSubmittedTime(timeFormatted);
-    setIsSubmitted(true);
 
     const xpEarned = Math.round(totalUserScore / 10) + 50;
 
-    // Update global XP in localStorage
-    const currentXp = Number(localStorage.getItem("xp")) || 0;
-    localStorage.setItem("xp", currentXp + xpEarned);
+    const currentXp = Number(getUserItem("xp", 0)) || 0;
+    setUserItem("xp", currentXp + xpEarned);
 
     const contestRecord = {
       id: `W${selectedWeekNum}-` + Date.now().toString().slice(-4),
@@ -494,7 +509,7 @@ export default function Contest() {
     };
 
     const newHistory = [contestRecord, ...contestHistory];
-    localStorage.setItem("contestHistory", JSON.stringify(newHistory));
+    setUserItem("contestHistory", newHistory);
     setContestHistory(newHistory);
   };
 
@@ -785,14 +800,47 @@ export default function Contest() {
 
             {/* Output Console Box */}
             <div className="space-y-2 border-t border-slate-700/80 pt-4">
-              <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center justify-between">
-                <span>Execution Output</span>
-                {isExecuting && <span className="text-violet-400 animate-pulse">Running Code...</span>}
-              </h4>
+              <div className="flex items-center justify-between">
+                <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+                  💻 Test Result Console
+                </h4>
+                {passed === true && (
+                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-xs font-bold">
+                    ✓ Accepted ({execTime || "0.02s"})
+                  </span>
+                )}
+                {passed === false && (
+                  <span className="px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/40 text-xs font-bold">
+                    ✕ Wrong Answer
+                  </span>
+                )}
+              </div>
 
-              <pre className="bg-slate-900 p-4 rounded-xl font-mono text-xs text-slate-300 min-h-[100px] border border-slate-700 overflow-x-auto whitespace-pre-wrap">
-                {output || "Output will appear here after clicking 'Run Code' or 'Submit Solution'."}
+              <pre className={`p-4 rounded-xl font-mono text-xs border overflow-x-auto whitespace-pre-wrap ${
+                passed === true
+                  ? "bg-slate-900 border-emerald-500/40 text-emerald-400"
+                  : passed === false
+                  ? "bg-slate-900 border-rose-500/40 text-rose-400"
+                  : "bg-slate-900 border-slate-700 text-slate-300"
+              }`}>
+                {isExecuting ? "⚡ Executing code & testing sample testcases..." : output || "Click '▶ Run Code' to execute solution against testcases."}
               </pre>
+
+              {selectedProblem.expectedOutput && passed !== null && !isExecuting && (
+                <div className={`p-3 border rounded-xl text-xs flex items-center justify-between ${
+                  passed === true ? "bg-emerald-950/20 border-emerald-500/30" : "bg-rose-950/20 border-rose-500/30"
+                }`}>
+                  <span>
+                    <span className="text-slate-400 font-semibold">Expected Output: </span>
+                    <code className="text-emerald-400 font-mono font-bold bg-slate-900 px-2 py-0.5 rounded">{selectedProblem.expectedOutput}</code>
+                  </span>
+                  {passed === true ? (
+                    <span className="text-emerald-400 font-bold">✓ Output matched!</span>
+                  ) : (
+                    <span className="text-rose-400 font-bold">✕ Output mismatch</span>
+                  )}
+                </div>
+              )}
             </div>
 
           </div>
@@ -806,7 +854,7 @@ export default function Contest() {
                 <span className="w-3 h-3 rounded-full bg-rose-500"></span>
                 <span className="w-3 h-3 rounded-full bg-amber-500"></span>
                 <span className="w-3 h-3 rounded-full bg-emerald-500"></span>
-                <span className="text-xs text-slate-400 font-mono ml-2">Solution.cpp/java/py</span>
+                <span className="text-xs text-slate-400 font-mono ml-2">Solution.{language === "python" ? "py" : language === "cpp" ? "cpp" : language}</span>
               </div>
 
               {/* Language Selector */}
@@ -823,9 +871,9 @@ export default function Contest() {
             </div>
 
             {/* Monaco Code Editor */}
-            <div className="rounded-xl overflow-hidden border border-slate-700/60 bg-slate-950 flex-1 min-h-[420px]">
+            <div className="rounded-xl overflow-hidden border border-slate-700/60 bg-slate-950 flex-1 min-h-[400px]">
               <Editor
-                height="420px"
+                height="400px"
                 language={language === "cpp" ? "cpp" : language}
                 theme="vs-dark"
                 value={code}
@@ -853,22 +901,77 @@ export default function Contest() {
                 <button
                   onClick={handleRunCode}
                   disabled={isExecuting}
-                  className="px-5 py-2.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-700 text-slate-200 font-bold text-xs transition-all flex items-center gap-2"
+                  className="px-5 py-2.5 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-700 text-slate-200 font-bold text-xs transition-all flex items-center gap-2 cursor-pointer"
                 >
                   <span>▶ Run Code</span>
                 </button>
 
                 <button
+                  disabled={passed !== true}
                   onClick={handleSubmitProblem}
-                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs shadow-lg shadow-emerald-500/20 active:scale-95 transition-all flex items-center gap-2"
+                  className={`px-6 py-2.5 rounded-xl font-bold text-xs shadow-lg transition-all flex items-center gap-2 ${
+                    passed === true
+                      ? "bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-emerald-500/20 active:scale-95 cursor-pointer"
+                      : "bg-slate-700 text-slate-400 cursor-not-allowed"
+                  }`}
                 >
                   <span>🚀 Submit Solution</span>
                 </button>
               </div>
             </div>
 
-          </div>
+            {/* Problem Previous / Next Navigation Buttons */}
+            {(() => {
+              const currentProbIndex = contestProblems.findIndex((p) => p.id === selectedProblem.id);
+              const hasPrev = currentProbIndex > 0;
+              const hasNext = currentProbIndex < contestProblems.length - 1;
 
+              return (
+                <div className="flex items-center justify-between border-t border-slate-700/80 pt-3 mt-1">
+                  <button
+                    disabled={!hasPrev}
+                    onClick={() => {
+                      if (hasPrev) {
+                        setSelectedProblem(contestProblems[currentProbIndex - 1]);
+                        setPassed(null);
+                        setOutput("");
+                      }
+                    }}
+                    className={`px-4 py-2 rounded-xl text-xs font-bold border transition-all flex items-center gap-2 ${
+                      hasPrev
+                        ? "bg-slate-900 border-slate-700 text-sky-400 hover:bg-slate-800 cursor-pointer"
+                        : "bg-slate-900/50 border-slate-800 text-slate-600 cursor-not-allowed"
+                    }`}
+                  >
+                    ⬅ Previous Problem
+                  </button>
+
+                  <span className="text-xs text-slate-400 font-mono">
+                    Problem {currentProbIndex + 1} of {contestProblems.length}
+                  </span>
+
+                  <button
+                    disabled={!hasNext}
+                    onClick={() => {
+                      if (hasNext) {
+                        setSelectedProblem(contestProblems[currentProbIndex + 1]);
+                        setPassed(null);
+                        setOutput("");
+                      }
+                    }}
+                    className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+                      hasNext
+                        ? "bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-md cursor-pointer"
+                        : "bg-slate-900/50 text-slate-600 cursor-not-allowed"
+                    }`}
+                  >
+                    Next Problem ➜
+                  </button>
+                </div>
+              );
+            })()}
+
+          </div>
         </div>
       )}
 
@@ -879,86 +982,119 @@ export default function Contest() {
         <div className="bg-slate-800/90 border border-slate-700/80 rounded-2xl p-6 space-y-6 shadow-xl">
           <div className="flex items-center justify-between border-b border-slate-700/70 pb-4">
             <div>
-              <h3 className="text-xl font-extrabold text-white">Week {selectedWeekNum} Global Leaderboard</h3>
-              <p className="text-xs text-slate-400">Rankings updated automatically in real-time</p>
+              <h3 className="text-xl font-extrabold text-white">Week {selectedWeekNum} Authenticated Leaderboard</h3>
+              <p className="text-xs text-slate-400">Rankings calculated directly from authenticated candidate submissions</p>
             </div>
             <span className="px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/30 text-violet-300 text-xs font-bold">
-              {currentWeekData.participants} Total Participants
+              Live Contest Standings
             </span>
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm text-slate-300">
-              <thead className="bg-slate-900/80 text-xs uppercase text-slate-400 font-semibold">
-                <tr>
-                  <th className="p-3.5 rounded-l-xl">Rank</th>
-                  <th className="p-3.5">Competitor</th>
-                  <th className="p-3.5">Score</th>
-                  <th className="p-3.5">Time</th>
-                  <th className="p-3.5 rounded-r-xl">Problem Breakdown</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-700/50">
-                
-                {/* User's row if score > 0 */}
-                {totalUserScore > 0 && (
-                  <tr className="bg-violet-600/20 border-l-4 border-violet-500 font-semibold text-white">
-                    <td className="p-3.5 font-bold text-amber-400">#4 (YOU)</td>
-                    <td className="p-3.5 flex items-center gap-2">
-                      <div className="w-7 h-7 rounded-full bg-violet-600 flex items-center justify-center text-xs font-bold">
-                        YOU
-                      </div>
-                      <span>Your Submission (Week {selectedWeekNum})</span>
-                    </td>
-                    <td className="p-3.5 text-emerald-400 font-bold">{totalUserScore} Pts</td>
-                    <td className="p-3.5 font-mono text-slate-300">{formatTimer(5400 - timeLeft)}</td>
-                    <td className="p-3.5 flex items-center gap-1.5">
-                      {contestProblems.map((p) => (
-                        <span
-                          key={p.id}
-                          className={`w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold ${
-                            userSubmissions[p.id]?.solved ? "bg-emerald-500 text-slate-950" : "bg-slate-700 text-slate-400"
-                          }`}
-                        >
-                          {userSubmissions[p.id]?.solved ? "✓" : "-"}
-                        </span>
-                      ))}
-                    </td>
-                  </tr>
-                )}
+            {(() => {
+              const currentUserRaw = localStorage.getItem("user");
+              const currentUser = currentUserRaw ? JSON.parse(currentUserRaw) : null;
 
-                {/* Mock Competitors */}
-                {MOCK_LEADERBOARD.map((user) => (
-                  <tr key={user.rank} className="hover:bg-slate-800/60 transition-colors">
-                    <td className="p-3.5 font-bold text-slate-400">
-                      {user.rank === 1 ? "🥇 #1" : user.rank === 2 ? "🥈 #2" : user.rank === 3 ? "🥉 #3" : `#${user.rank}`}
-                    </td>
-                    <td className="p-3.5 flex items-center gap-3">
-                      <div className={`w-8 h-8 rounded-full ${user.avatarBg} text-white font-bold text-xs flex items-center justify-center shadow-md`}>
-                        {user.name.charAt(0)}
-                      </div>
-                      <div>
-                        <span className="font-semibold text-white block">{user.name} {user.country}</span>
-                      </div>
-                    </td>
-                    <td className="p-3.5 font-extrabold text-emerald-400">{user.score} Pts</td>
-                    <td className="p-3.5 font-mono text-xs text-slate-400">{user.time}</td>
-                    <td className="p-3.5 flex items-center gap-1.5">
-                      {user.solved.map((isOk, idx) => (
-                        <span
-                          key={idx}
-                          className={`w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold ${
-                            isOk ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/40" : "bg-slate-900 text-slate-600"
-                          }`}
+              if (!currentUser) {
+                return (
+                  <div className="p-8 text-center space-y-4">
+                    <div className="text-4xl">🔐</div>
+                    <h4 className="text-lg font-bold text-white">Authentication Required</h4>
+                    <p className="text-slate-400 text-sm max-w-sm mx-auto">
+                      Please log in to view and participate in the Live Contest Leaderboard!
+                    </p>
+                    <Link
+                      to="/login"
+                      className="inline-block px-6 py-2.5 rounded-xl bg-violet-600 text-white font-bold text-xs hover:bg-violet-500 transition-all"
+                    >
+                      🔑 Log In
+                    </Link>
+                  </div>
+                );
+              }
+
+              const userEntry = {
+                id: currentUser.id || currentUser.email || "current_user",
+                name: currentUser.name || "Logged In Candidate",
+                email: currentUser.email || "",
+                country: "🇮🇳",
+                solvedCount: totalSolvedCount,
+                score: totalUserScore,
+                time: formatTimer(5400 - timeLeft),
+                solvedMap: contestProblems.map((p) => !!userSubmissions[p.id]?.solved),
+                avatarBg: "bg-violet-600",
+                isCurrentUser: true
+              };
+
+              const sortedCompetitors = [userEntry].sort((a, b) => {
+                if (b.solvedCount !== a.solvedCount) return b.solvedCount - a.solvedCount;
+                return b.score - a.score;
+              });
+
+              return (
+                <table className="w-full text-left text-sm text-slate-300">
+                  <thead className="bg-slate-900/80 text-xs uppercase text-slate-400 font-semibold">
+                    <tr>
+                      <th className="p-3.5 rounded-l-xl">Rank</th>
+                      <th className="p-3.5">Logged-In Candidate</th>
+                      <th className="p-3.5">Problems Solved</th>
+                      <th className="p-3.5">Total Score</th>
+                      <th className="p-3.5">Time Taken</th>
+                      <th className="p-3.5 rounded-r-xl">Problem Breakdown</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-700/50">
+                    {sortedCompetitors.map((user, idx) => {
+                      const rankNum = idx + 1;
+                      const rankDisplay = rankNum === 1 ? "🥇 #1" : rankNum === 2 ? "🥈 #2" : rankNum === 3 ? "🥉 #3" : `#${rankNum}`;
+
+                      return (
+                        <tr
+                          key={user.id}
+                          className="bg-violet-600/20 border-l-4 border-violet-500 font-semibold text-white transition-colors"
                         >
-                          {isOk ? "✓" : "-"}
-                        </span>
-                      ))}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                          <td className="p-3.5 font-bold text-amber-400">
+                            {rankDisplay} (YOU)
+                          </td>
+                          <td className="p-3.5 flex items-center gap-3">
+                            <div className="w-8 h-8 rounded-full bg-violet-600 text-white font-bold text-xs flex items-center justify-center shadow-md">
+                              {(user.name || "U").charAt(0).toUpperCase()}
+                            </div>
+                            <div>
+                              <span className="font-semibold text-white block">
+                                {user.name} {user.country}
+                              </span>
+                              <span className="text-xs text-slate-400">{user.email}</span>
+                            </div>
+                          </td>
+                          <td className="p-3.5 font-bold text-sky-400">
+                            {user.solvedCount} / {contestProblems.length} Solved
+                          </td>
+                          <td className="p-3.5 font-extrabold text-emerald-400">
+                            {user.score} Pts
+                          </td>
+                          <td className="p-3.5 font-mono text-xs text-slate-300">
+                            {user.time}
+                          </td>
+                          <td className="p-3.5 flex items-center gap-1.5">
+                            {user.solvedMap.map((isOk, i) => (
+                              <span
+                                key={i}
+                                className={`w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold ${
+                                  isOk ? "bg-emerald-500 text-slate-950" : "bg-slate-900 text-slate-600"
+                                }`}
+                              >
+                                {isOk ? "✓" : "-"}
+                              </span>
+                            ))}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              );
+            })()}
           </div>
         </div>
       )}

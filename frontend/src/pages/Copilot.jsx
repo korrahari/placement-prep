@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import api from "../services/api";
+import { getUserItem, setUserItem } from "../utils/userStorage";
 
 export default function Copilot() {
   const [question, setQuestion] = useState("");
@@ -11,6 +12,7 @@ export default function Copilot() {
   const bottomRef = useRef(null);
 
   useEffect(() => {
+    newChat();
     loadHistory();
   }, []);
 
@@ -21,9 +23,13 @@ export default function Copilot() {
   const loadHistory = async () => {
     try {
       const res = await api.get("/api/copilot/history");
-      setHistory(res.data || []);
+      const fetched = res.data || [];
+      setHistory(fetched);
+      setUserItem("copilot_history", fetched);
     } catch (err) {
-      console.error("Error loading chat history:", err);
+      console.error("Error loading chat history from server, using local storage:", err);
+      const localHistory = getUserItem("copilot_history", []);
+      setHistory(localHistory);
     }
   };
 

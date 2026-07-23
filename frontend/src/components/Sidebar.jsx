@@ -24,7 +24,6 @@ export default function Sidebar() {
     { path: "/github", label: "GitHub Analyzer", icon: "🐙" },
     { path: "/linkedin", label: "LinkedIn Optimizer", icon: "💼" },
     { path: "/profile", label: "Profile", icon: "👤" },
-    { path: "/history", label: "Submission History", icon: "📚" },
   ];
 
   return (

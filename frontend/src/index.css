@@ -25,3 +25,22 @@ body{@apply bg-slate-900 text-slate-100}
 .animate-soundwave-4 { animation: soundwave 0.9s infinite ease-in-out 0.1s; }
 .animate-soundwave-5 { animation: soundwave 1.1s infinite ease-in-out 0.3s; }
 
+/* Ensure input and textarea text is clear, high contrast, and visible */
+input, textarea, select {
+  color: #f8fafc !important;
+  background-color: #1e293b;
+  border: 1px solid #334155;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Retain light styling for light container forms like Login/Register if explicitly specified */
+.light-theme input, .light-theme textarea {
+  color: #0f172a !important;
+  background-color: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+

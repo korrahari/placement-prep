@@ -1,9 +1,16 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { getUserItem } from "../utils/userStorage";
 
 export default function Dashboard() {
   const navigate = useNavigate();
-  const [userName, setUserName] = useState("Hari");
+  const [userName, setUserName] = useState("Student");
+
+  const solved = getUserItem("solved", []);
+  const xp = Number(getUserItem("xp", 0)) || 0;
+  const quizzes = getUserItem("quiz_history", []);
+  const mocks = getUserItem("mock_interviews", []);
+  const atsScore = getUserItem("ats_score", null);
 
   useEffect(() => {
     try {
@@ -15,15 +22,15 @@ export default function Dashboard() {
         }
       }
     } catch (e) {
-      // Fallback to Hari
+      // Fallback
     }
   }, []);
 
   const stats = [
-    { title: "Quizzes Taken", value: "18", icon: "🧠", color: "bg-purple-600/20 text-purple-400 border-purple-500/30" },
-    { title: "Coding Problems", value: "42", icon: "💻", color: "bg-emerald-600/20 text-emerald-400 border-emerald-500/30" },
-    { title: "Mock Interviews", value: "7", icon: "🎤", color: "bg-orange-600/20 text-orange-400 border-orange-500/30" },
-    { title: "ATS Score", value: "85%", icon: "📊", color: "bg-blue-600/20 text-blue-400 border-blue-500/30" },
+    { title: "Quizzes Taken", value: quizzes.length || 0, icon: "🧠", color: "bg-purple-600/20 text-purple-400 border-purple-500/30" },
+    { title: "Coding Problems", value: solved.length || 0, icon: "💻", color: "bg-emerald-600/20 text-emerald-400 border-emerald-500/30" },
+    { title: "Mock Interviews", value: mocks.length || 0, icon: "🎤", color: "bg-orange-600/20 text-orange-400 border-orange-500/30" },
+    { title: "ATS Score", value: atsScore ? `${atsScore}%` : "Not Scanned", icon: "📊", color: "bg-blue-600/20 text-blue-400 border-blue-500/30" },
   ];
 
   const progressItems = [
