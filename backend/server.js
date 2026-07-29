@@ -29,9 +29,7 @@ const resumeBuilderRoutes = require("./routes/resumebuilder");
 const atsRoutes = require("./routes/ats");
 const githubRoutes = require("./routes/github");
 const linkedinRoutes = require("./routes/linkedinRoutes");
-
-
-
+const vlmRoutes = require("./routes/vlmRoutes");
 
 // MongoDB Connection
 const MONGO =
@@ -68,6 +66,7 @@ app.use("/api/resumebuilder", resumeBuilderRoutes);
 app.use("/api/ats", atsRoutes);
 app.use("/api/github", githubRoutes);
 app.use("/api/linkedin", linkedinRoutes);
+app.use("/api/vlm", vlmRoutes);
 
 // Code Runner Route
 app.use("/api/code", codeRoutes);

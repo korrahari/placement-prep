@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://placement-prep-lutc.vercel.app/sitemap.xml

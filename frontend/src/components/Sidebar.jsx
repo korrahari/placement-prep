@@ -23,6 +23,7 @@ export default function Sidebar() {
     { path: "/leaderboard", label: "Leaderboard", icon: "🥇" },
     { path: "/github", label: "GitHub Analyzer", icon: "🐙" },
     { path: "/linkedin", label: "LinkedIn Optimizer", icon: "💼" },
+    { path: "/document-ai", label: "Zero-Shot Document AI", icon: "📄" },
     { path: "/profile", label: "Profile", icon: "👤" },
   ];
 

@@ -25,6 +25,7 @@ import ContestHistory from "./pages/ContestHistory";
 import Profile from "./pages/Profile";
 import GitHubAnalyzer from "./pages/GitHubAnalyzer";
 import LinkedInOptimizer from "./pages/LinkedInOptimizer";
+import DocumentAI from "./pages/DocumentAI";
 import GoogleAuthPopup from "./pages/GoogleAuthPopup";
 import GoogleCallback from "./pages/GoogleCallback";
 
@@ -53,6 +54,7 @@ export default function App() {
           <Route path="/contest-history" element={<ContestHistory />} />
           <Route path="/linkedin" element={<LinkedInOptimizer />} />
           <Route path="/github" element={<GitHubAnalyzer />} />
+          <Route path="/document-ai" element={<DocumentAI />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="*" element={<Dashboard />} />
         </Route>
